@@ -1,0 +1,1 @@
+https://github.com/parkjunhong/open-commons-spring-web/wiki/User-Defined-Enumeration-Auto-Converter
