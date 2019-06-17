@@ -1,3 +1,5 @@
+# 사용자 정의 Enum. 클래스 자동 등록
+
 **Eum 클래스 정보가 있는 패키지 정의 (spring-boot)**
 
 Sprig Boot Application 설정 파일에 아래 예시와 같이 항목에 대한 값으로 패키지 정보 설정.\
