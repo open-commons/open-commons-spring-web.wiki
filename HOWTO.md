@@ -1,4 +1,4 @@
-## HOWTO (spring-boot)
+# HOWTO (spring-boot)
 
 **1. @ComponentScan 사용하기**\
 @ComponentScan 어노테이션을 사용하여 패키지를 등록한다.
