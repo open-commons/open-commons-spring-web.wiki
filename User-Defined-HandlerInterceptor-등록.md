@@ -1,3 +1,5 @@
+# 사용자 정의 HandlerInterceptor 사용
+
 @CustomInterceptor 어노테이션을 HandlerInterceptor 인터페이스를 구현한 클래스에 명시한다.
 
 - @CustomInterceptor: 사용자 정의 HandlerInterceptor를 명시하는 어노테이션.
