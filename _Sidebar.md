@@ -3,5 +3,5 @@
 - [사용자 정의 HandlerInterceptor](https://github.com/parkjunhong/open-commons-spring-web/wiki/User-Defined-HandlerInterceptor-%EB%93%B1%EB%A1%9D)
 - [사용자 정의 ApplicatinListener](https://github.com/parkjunhong/open-commons-spring-web/wiki/Create-a-User-Defined-ApplicationListener-Class)
 - [RestTemplate용 ClientHttpRequestFactory 설정](https://github.com/parkjunhong/open-commons-spring-web/wiki/ClientHttpRequestFactory-for-RestTemplate)
-- [HOWTO](https://github.com/parkjunhong/open-commons-spring-web/wiki/HOWTO)
+- [적용하기](https://github.com/parkjunhong/open-commons-spring-web/wiki/HOWTO)
 - [Registry](https://github.com/parkjunhong/open-commons-spring-web/wiki/Registry)
