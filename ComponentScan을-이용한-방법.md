@@ -1,4 +1,6 @@
 ## @ComponentScan 어노테이션을 사용하여 패키지를 등록한다.
+_@ComponentScan_ 을 이용하여 Bean 생성을 위한 패키지를 설정하는 방법으로,\
+_**사용자 프로젝트의 패키지명 또한 반드시 설정**_ 해야 한다.
 
 예) _xxx.xxx.xxx.SpringExampleApplication.Java 파일_
 ``` java
