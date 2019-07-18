@@ -1,5 +1,5 @@
 # Repository
-**maven** [Latest](http://nexus3.ymtech.co.kr/#browse/browse:maven-public:open%2Fcommons%2Fopen-commons-spring-web)
+**maven** ([Go LATEST](http://nexus3.ymtech.co.kr/#browse/browse:maven-public:open%2Fcommons%2Fopen-commons-spring-web))
 ``` xml
 
 <repositories>
