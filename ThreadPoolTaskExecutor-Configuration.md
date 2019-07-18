@@ -1,6 +1,6 @@
 # ThreadPoolTaskExecutor Configuration
 
-**1. application.yml 설정하기 **
+**1. application.yml 설정하기**
 ```yml
 ...
 open-commons:
