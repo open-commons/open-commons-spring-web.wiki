@@ -11,11 +11,12 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
+import open.commons.spring.web.OpenCommonsSpringWeb;
 import open.commons.spring.web.config.CustomWebMvcConfigurer;
 import open.commons.spring.web.resources.RestTemplateRequestFactoryResource;
 
 @ServletComponentScan
-@ComponentScan(basePackages = { "{your-own-bean-packages}", "open.commons.spring.web" })
+@ComponentScan(basePackages = { "{your-own-bean-packages}", OpenCommonsSpringWeb.BASE_PACKAGE })
 @SpringBootApplication
 public class SpringExampleApplication {
 
