@@ -44,7 +44,7 @@ open-commons:
             url: 
             # {string}
             email:
-            # {hashtable}: 이름만 있고, 작성하지 않은 경우 읽어들일 때 오류 발생
+            # {hashtable}: 이름만 있고, 작성하지 않은 경우 읽어 들일 때 오류 발생
             extensions:
           # {object}
           license:
@@ -54,11 +54,11 @@ open-commons:
             url:
             # {string}
             identifier:
-            # {hashtable}
+            # {hashtable}: 이름만 있고, 작성하지 않은 경우 읽어 들일 때 오류 발생
             extensions:
           # {string}
           version:
-          # {hashtable}
+          # {hashtable}: 이름만 있고, 작성하지 않은 경우 읽어 들일 때 오류 발생
           extensions:
           # {string}
           summary:
