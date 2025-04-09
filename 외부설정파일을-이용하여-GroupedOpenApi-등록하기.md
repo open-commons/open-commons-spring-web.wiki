@@ -31,9 +31,9 @@ open-commons:
         # {object}: API에 대한 설명으로 공용으로 사용되는 OpenApi 정보를 대체합니다.
         info:
           # {string}
-          title: System API
+          title:
           # {string}
-          description: System API 입니다.
+          description:
           # {string}
           termsOfService: 
           # {object}
