@@ -170,6 +170,9 @@ public class OpenApiConfig {
 
 ---
 ### GroupedOpenApi 등록 예제
+
+"각 GroupedOpenApi 마다 정보를 받아서 사용."
+
 ``` java
 ...
 
@@ -190,7 +193,7 @@ import open.commons.spring.web.oas.GroupedOpenApiProperties;
 import open.commons.spring.web.oas.OpenApiConfig;
 
 @Configuration
-public class OpenAPIConfig {
+public class GroupedOpenApiConfig {
     private static final String API_NAME_SYSTEM_API = "system-api";
     private static final String API_NAME_OPEN_API = "open-api";
 
@@ -218,6 +221,67 @@ public class OpenAPIConfig {
         return OpenApiConfig.transform(prop, API_NAME_SYSTEM_API);
     }
 }
+```
+
+"Bean 생성시 생성자를 통해서 전달받고 사용하는 방법"
+``` java
+...
+
+package this.is.your.package.config;
+
+import java.util.Map;
+
+import javax.validation.constraints.NotNull;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springdoc.core.GroupedOpenApi;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import open.commons.spring.web.oas.GroupedOpenApiProperties;
+import open.commons.spring.web.oas.OpenApiConfig;
+
+@Configuration
+public class GroupedOpenApiConfig {
+    private static final String API_NAME_SYSTEM_API = "system-api";
+    private static final String API_NAME_OPEN_API = "open-api";
+
+    private Logger logger = LoggerFactory.getLogger(getClass());
+
+    private final Map<String, GroupedOpenApiProperties> groupedOpenApiProps;
+
+    public GroupedOpenApiConfig(@Qualifier(OpenApiConfig.BEAN_QUALIFIER_GROUPED_OPEN_API_PROPERTIES) @NotNull Map<String, GroupedOpenApiProperties> groupedOpenApiProps) {
+        if( groupedOpenApiProps == null ) {
+          groupedOpenApiProps = new HashMap<>();
+        }
+        this.groupedOpenApiProps = groupedOpenApiProps;
+    }
+
+    @Bean
+    public GroupedOpenApi openApi() {
+        GroupedOpenApiProperties prop = this.groupedOpenApiProps.get(API_NAME_OPEN_API);
+        if (prop == null) {
+            logger.warn("'{}'를 위한 설정이 존재하지 않습니다.", API_NAME_OPEN_API);
+            return null;
+        }
+
+        return OpenApiConfig.transform(prop, API_NAME_OPEN_API);
+    }
+
+    @Bean
+    public GroupedOpenApi systemApi() {
+        GroupedOpenApiProperties prop = this.groupedOpenApiProps.get(API_NAME_SYSTEM_API);
+        if (prop == null) {
+            logger.warn("'{}'를 위한 설정이 존재하지 않습니다.", API_NAME_SYSTEM_API);
+            return null;
+        }
+
+        return OpenApiConfig.transform(prop, API_NAME_SYSTEM_API);
+    }
+}
+
 ```
 
 ---
