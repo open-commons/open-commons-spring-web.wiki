@@ -11,9 +11,9 @@ open-commons:
       # API를 구분하기 위해서 사용하는 값. GroupedOpenApi.group 에 전달되는 값이 아님.
       <group name>:
         # {string}: API Group Name. Swagger UI에서 API 선택창에 보여지는 정보.
-        group: System API
+        group:
         # {string}: Swagger UI를 통해서 보여지는 정보
-        displayName: system
+        displayName:
         # {array of string}: package 경로 기준으로 등록하는 API 정보
         packagesToScan:
         # {array of string}: package 경로 기준으로 제외하는 API 정보
