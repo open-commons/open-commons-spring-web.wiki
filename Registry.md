@@ -12,7 +12,7 @@
 </repositories>
 
 <dependency>
-  <groupId>open.commons</groupId>
+  <groupId>io.github.open-commons</groupId>
   <artifactId>open-commons-spring-web</artifactId>
   <version>${open-commons-spring-web.version}</version>
 </dependency>
