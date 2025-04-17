@@ -4,21 +4,22 @@
 제공 기능
 - [Authentication](https://github.com/spring-projects/spring-security/blob/5.7.x/core/src/main/java/org/springframework/security/core/Authentication.java) 관련 기능
 ``` java
-  public static Authentication getAuthentication()
-  public static String getCurrentPrincipal()
+  public static Authentication getAuthentication() // Security 인증 객체 제공 
+  public static String getCurrentPrincipal() // 로그인 식별정보(예를 들어 ID) 제공
 ```
 - [HttpSession](https://github.com/javaee/servlet-spec/blob/master/src/main/java/javax/servlet/http/HttpSession.java) 관련 기능
 ``` java
-  public static void clearSession()
-  public static void clearSession(HttpServletRequest)
-  public static HttpSession getHttpSession(boolean)
-  public static String getSessionId()
+  public static void clearSession() // 현재 요청에 대한 HttpSession 제거 
+  public static void clearSession(HttpServletRequest) // 전달받은 요청에 대한 HttpSession 제거
+  public static HttpSession getHttpSession(boolean) // 현재 HttpSession 제공, 파라미터가 true인 경우에 HttpSesstion이 없는 경우 생성해서 제공
+  public static String getSessionId() // 현재 HttpSession ID 제공
+  ...
 ```
 - [HttpSession](https://github.com/javaee/servlet-spec/blob/master/src/main/java/javax/servlet/http/HttpSession.java) 기반 문자열 암/복호화 기능
   . 결과물에 [Base64](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/Base64.java) Encoder/Decoder 적용
 ``` java
-  public static String decryptBySessionId(String) throws InternalServerException
-  public static String decryptBySessionId(String, String) throws InternalServerException
-  public static String encryptBySessionId(String) throws InternalServerException
-  public static String encryptBySessionId(String, String) throws InternalServerException
+  public static String decryptBySessionId(String) throws InternalServerException // 문자열 복호화 
+  public static String decryptBySessionId(String, String) throws InternalServerException // 문자열 복호화
+  public static String encryptBySessionId(String) throws InternalServerException  // 문자열 암호화
+  public static String encryptBySessionId(String, String) throws InternalServerException // 문자열 암호화
 ```
