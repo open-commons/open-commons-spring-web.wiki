@@ -6,7 +6,7 @@
   - [RestTemplate용 ClientHttpRequestFactory 설정](https://github.com/parkjunhong/open-commons-spring-web/wiki/ClientHttpRequestFactory-for-RestTemplate)
   - [ThreadPoolTaskExecutor Configuration](https://github.com/parkjunhong/open-commons-spring-web/wiki/ThreadPoolTaskExecutor-Configuration)
   - [GroupedOpenApi 외부설정](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%99%B8%EB%B6%80%EC%84%A4%EC%A0%95%ED%8C%8C%EC%9D%BC%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%98%EC%97%AC-GroupedOpenApi-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0)
-  - [SecurityUtils](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class) 사용하기
+  - [SecurityUtils](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class)
 - 적용하기
   - [ComponentScan 사용하기](https://github.com/parkjunhong/open-commons-spring-web/wiki/ComponentScan%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%B0%A9%EB%B2%95)
   - [직접 Bean 생성하기](https://github.com/parkjunhong/open-commons-spring-web/wiki/%EC%A7%81%EC%A0%91-Bean-%EC%83%9D%EC%84%B1%ED%95%98%EA%B8%B0)
