@@ -116,12 +116,11 @@ public class MyService{
 > ```
 
 ### 📋 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)
-@AuthorizedRequest는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
+@AuthorizedRequest는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.\
+단, 메소드에는 반드시 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)이 선언되어야 적용이 됩니다.
+URL 처리는 클래스에 선언된 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 method() 확장 어노테이션([@DeleteMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/DeleteMapping.java), [@GetMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/GetMapping.java), [@PatchMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PatchMapping.java), [@PostMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PostMapping.java), [@PutMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PutMapping.java))의 value() (또는 path()) 값을 조합하여 사용자가 제공하는 권한서비스를 이용하여 메소드에 대한 접근을 제한합니다.
 
 1. 클래스 선언\
-클래스에 선언된 [@RequestMappingMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및\
-[@RequestMappingMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 method() 확장 어노테이션([@DeleteMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/DeleteMapping.java), [@GetMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/GetMapping.java), [@PatchMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PatchMapping.java), [@PostMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PostMapping.java), [@PutMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PutMapping.java))의 value() (또는 path()) 값을\
-조합하여 사용자가 제공하는 권한서비스를 이용하여 메소드에 대한 접근을 제한합니다.
 
 ``` java
 @RestController
@@ -142,6 +141,9 @@ public class MyController {
   }
 }
 ```
+
+2. 메소드 선언\
+
 
 ### 📋 [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)
 
