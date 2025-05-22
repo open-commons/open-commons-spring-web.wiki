@@ -110,14 +110,17 @@ public class MyService{
 ```
 > [!IMPORTANT]
 > 사용자 권한을 기반으로 접근을 제한하기 위해서는 [IMethodAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/provider/IMethodAccessAuthorityProvider.java)을 구현해야 하고,\
-해당 Bean 이름을 AuthroizedMethod#authorityBean() 에 설정해야 합니다.
+해당 Bean 이름을 아래와 같이 설정해야 합니다.
+> ``` java 
+> @AuthroizedMethod( authorityBean = "{사용자 정의 Bean 이름}") 
+> ```
 
 ### 📋 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)
 @AuthorizedRequest는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
 
 1. 클래스 선언\
-클래스에 선언된 @RequestMapping 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및\
-@RequestMapping 어노테이션의 method() 확장 어노테이션(@DeleteMapping, @GetMapping, @PatchMapping, @PostMapping, @PutMapping)의 value() (또는 path()) 값을\
+클래스에 선언된 [@RequestMappingMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및\
+[@RequestMappingMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 method() 확장 어노테이션([@DeleteMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/DeleteMapping.java), [@GetMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/GetMapping.java), [@PatchMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PatchMapping.java), [@PostMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PostMapping.java), [@PutMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PutMapping.java))의 value() (또는 path()) 값을\
 조합하여 사용자가 제공하는 권한서비스를 이용하여 메소드에 대한 접근을 제한합니다.
 
 ``` java
