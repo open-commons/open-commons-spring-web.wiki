@@ -47,7 +47,7 @@
 @AuthorizedMethod는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
 
 1. 클래스 선언\
-사용자작 **\"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가지고 있는 경우, getInfos(...), getInfo(...) 2개의 메소드에 대해서 접근을 할 수 있습니다.
+사용자가 **\"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가지고 있는 경우, getInfos(...), getInfo(...) 2개의 메소드에 대해서 접근을 할 수 있습니다.
 ``` java
 @RestController
 @RequestMapping("/my")
@@ -108,10 +108,37 @@ public class MyService{
   }
 }
 ```
-
+> [!IMPORTANT]
+> 사용자 권한을 기반으로 접근을 제한하기 위해서는 [IMethodAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/provider/IMethodAccessAuthorityProvider.java)을 구현해야 하고,\
+해당 Bean 이름을 AuthroizedMethod#authorityBean() 에 설정해야 합니다.
 
 ### 📋 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)
+@AuthorizedRequest는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
 
+1. 클래스 선언\
+클래스에 선언된 @RequestMapping 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및\
+@RequestMapping 어노테이션의 method() 확장 어노테이션(@DeleteMapping, @GetMapping, @PatchMapping, @PostMapping, @PutMapping)의 value() (또는 path()) 값을\
+조합하여 사용자가 제공하는 권한서비스를 이용하여 메소드에 대한 접근을 제한합니다.
+
+``` java
+@RestController
+@RequestMapping("/my")
+@AuthorizedRequest( authorityBean = UrlAuthorityProvider.BEAN_QUALIFIER )
+public class MyController {
+  ...
+  @GetMapping(path = "/info", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<Result<List<Info>>> getInfos(HttpServletRequest request, HttpServletResponse response) {
+    ...
+    return null;
+  }
+
+  @GetMapping(path = "/info/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<Result<Info>> getInfo(HttpServletRequest request, HttpServletResponse response, @PathVariable("id") @NotEmpty String id) {
+    ...
+    return null;
+  }
+}
+```
 
 ### 📋 [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)
 
