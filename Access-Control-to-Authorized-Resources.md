@@ -47,7 +47,7 @@
 @AuthorizedMethod는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
 
 1. 클래스 선언\
-사용자가 **\"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가지고 있는 경우, getInfos(...), getInfo(...) 2개의 메소드에 대해서 접근을 할 수 있습니다.
+사용자가 **\"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가지고 있는 경우, getInfo(HttpServletRequest, HttpServletResponse, String), getInfo(HttpServletRequest, HttpServletResponse) 2개의 메소드에 대해서 접근을 할 수 있습니다.
 ``` java
 @RestController
 @RequestMapping("/my")
@@ -68,11 +68,11 @@ public class MyController {
 }
 ```
 2. 메소드 선언\
-getInfos(...) 메소드를 접근하기 위해서는 사용자는 **\"ROLE_ADMIN\"** 권한을 가져야 하고,\
-getInfo(...) 메소드를 접근하기 위해서는 **"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가져야 합니다.
+getInfo(HttpServletRequest, HttpServletResponse, String) 메소드를 접근하기 위해서는 사용자는 **\"ROLE_ADMIN\"** 권한을 가져야 하고,\
+getInfo(HttpServletRequest, HttpServletResponse) 메소드를 접근하기 위해서는 **"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가져야 합니다.
 ``` java
 @Service
-public class MyController {
+public class MyService {
   ...
   @AuthorizedMethod ( roles = { "ROLE_ADMIN"}, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
   public Result<List<Info>> getInfo() {
@@ -88,9 +88,9 @@ public class MyController {
 }
 ```
 3. 클래스 + 메소드 선언\
-클래스에 선언된 정보에 따라서 getInfos(...), getInfo(...)에 접근하기 위해서는 사용자는 **\"ROLE_ADMIN\"** 권한이 있어야 합니다.
-그런데 getInfo(...)의 메소드에 @AuthorizedMethod 어노테이션이 별도로 선언되었기 때문에,\
-getInfo(...) 메소드에 대한 접근은 **"ROLE_ADMIN\"** 뿐만 아니라 **\"ROLE_USER\"** 권한도 가능합니다.
+클래스에 선언된 정보에 따라서 getInfo(HttpServletRequest, HttpServletResponse, String), getInfo(HttpServletRequest, HttpServletResponse)에 접근하기 위해서는 사용자는 **\"ROLE_ADMIN\"** 권한이 있어야 합니다.
+그런데 getInfo(HttpServletRequest, HttpServletResponse)의 메소드에 [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedMethod.java) 어노테이션이 별도로 선언되었기 때문에,\
+getInfo(HttpServletRequest, HttpServletResponse) 메소드에 대한 접근은 **"ROLE_ADMIN\"** 뿐만 아니라 **\"ROLE_USER\"** 권한도 가능합니다.
 ``` java
 @Service
 @AuthorizedMethod ( roles = { "ROLE_ADMIN" }, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
@@ -116,17 +116,18 @@ public class MyService{
 > ```
 
 ### 📋 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)
-@AuthorizedRequest는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.\
+[@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.\
 단, 메소드에는 반드시 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)이 선언되어야 적용이 됩니다.\
 
-URL 처리는 클래스에 선언된 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 @RequestMapping 어노테이션 및 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 method() 확장 어노테이션([@DeleteMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/DeleteMapping.java), [@GetMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/GetMapping.java), [@PatchMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PatchMapping.java), [@PostMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PostMapping.java), [@PutMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PutMapping.java))의 value() (또는 path()) 값이 합쳐진 정보와 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)#method() 정보를 이용하여 사용자가 제공하는 권한서비스를 통하여 접근을 제한합니다.
+URL 처리는 클래스에 선언된 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 value() (또는 path()) 정보와 각 메소드에 선언된 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)
+ 어노테이션 및 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java) 어노테이션의 method() 확장 어노테이션([@DeleteMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/DeleteMapping.java), [@GetMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/GetMapping.java), [@PatchMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PatchMapping.java), [@PostMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PostMapping.java), [@PutMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/PutMapping.java))의 value() (또는 path()) 값이 합쳐진 정보와 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)#method() 정보를 이용하여 사용자가 제공하는 권한서비스를 통하여 접근을 제한합니다.
 
 1. 클래스 선언
-클래스에만 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)가 선언되었기 때문에, getInfos(...) 및 getInfo(...) 2개 메소드에 접근제한이 적용됩니다. 
+클래스에만 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)가 선언되었기 때문에, getInfo(HttpServletRequest, HttpServletResponse, String) 및 getInfo(HttpServletRequest, HttpServletResponse) 2개 메소드에 접근제한이 적용됩니다. 
 
 - 권한서비스에 전달되는 정보
-  - getInfos(...): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info
-  - getInfo(...): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info/{id}
+  - getInfo(HttpServletRequest, HttpServletResponse, String): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info
+  - getInfo(HttpServletRequest, HttpServletResponse): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info/{id}
 
 ``` java
 @RestController
@@ -149,10 +150,10 @@ public class MyController {
 ```
 
 2. 메소드 선언\
-getInfo(...)에만 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)가 선언되었기 때문에, getInfos(...) 메소드는 접근제한을 적용받지 않습니다.
+getInfo(HttpServletRequest, HttpServletResponse)에만 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedRequest.java)가 선언되었기 때문에, getInfo(HttpServletRequest, HttpServletResponse, String) 메소드는 접근제한을 적용받지 않습니다.
 
 - 권한서비스에 전달되는 정보
-  - getInfo(...): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info/{id}
+  - getInfo(HttpServletRequest, HttpServletResponse): [RequestMethod](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMethod.java).GET, /my/info/{id}
 
 ``` java
 @RestController
@@ -182,8 +183,50 @@ public class MyController {
 > ```
 
 ### 📋 [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)
+[@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)는 메소드에 선언할 수 있으며, 데이터에 대한 접근제어는 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java)를 통해서 이루어집니다.
 
+1. [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java) 메소드 선언
+[@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)가 getInfo(), getInfos(String)에 선언되었기 때문에 각 메소드의 응답데이터(Result<List<Info>>, Result<Info>)는 접근제어를 적용받습니다.
 
-### 📋 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java)
+``` java
+@Service
+public class MyService {
+  ...
+  @AuthorizedResponse
+  public Result<List<Info>> getInfo() {
+    ...
+    return null;
+  }
+
+  @AuthorizedResponse
+  public Result<Info> getInfo(@NotEmpty String id) {
+    ...
+    return null;
+  }
+}
+```
+
+2. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java) 필드 선언
+
+Info 클래스에는 2개의 필드(addr, mobile)에 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java)가 선언되어 있어서, 해당 필드는 권한에 따라 데이터가 처리됩니다.
+
+- 데이터 처리
+  - addr: 사용자가 **\"ROLE_USER\"** 권한을 가지고 있지 않은 경우 mode() 값이 [Mask](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java).Mode.MASK 이기 때문에, [@Masking](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java).Masking 설정에 따라서 처리가 됩니다.
+  - mobile: 사용자가 **\"ROLE_USER\"** 또는 **\"ROLE_ADMIN\"** 권한을 하나도 가지고 있지 않은 경우 mode() 값이 [Mask](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java).Mode.NULLIFY 이기 때문에, ```null``` 처리 규칙에 따라서 처리됩니다.
+
+``` java
+public class Info {
+  private String name;
+  @AuthorizedField( roles = { "ROLE_USER" }, op = Operator.OR, mode = Mode.MASK, masking = @Masking(min = 10, paddig = 20, prefix = 0.3, suffix = 0.5, sign = '#') )
+  private String addr;
+  private String email;
+  @AuthorizedField( roles = { "ROLE_ADMIN", "ROLE_USER" }, op = Operator.OR, mode = Mode.NULLIFY )
+  private String mobile;
+}
+```
+
+3. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java) 메소드 선언
+>[!WARNING]
+> UnsupportedOperation
 
 
