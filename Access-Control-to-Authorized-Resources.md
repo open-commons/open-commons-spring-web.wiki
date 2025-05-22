@@ -244,11 +244,29 @@ public class Info {
 > ```
 > 단, 설정하지 않을 경우 라이브러리 내부적으로 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/IUnauthorizedFieldHandler.java)을 구현한 [DefaultUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/DefaultUnauthorizedFieldHandler.java)가 적용됩니다.
 
-
-
-
 3. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java) 메소드 선언
 >[!WARNING]
 > UnsupportedOperation
 
+## 🔢 적용하기
+서비스 실행 클래스에 [EnableAuthorizedResources](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableAuthorizedResources.java) 어노테이션을 아래와 같이 설정합니다.
+``` java
+@ComponentScan(...)
+@ServletComponentScan
+@SpringBootApplication(...)
+@EnableWebSecurity
+@EnableAuthorizedResources
+public class ApplicationMain {
 
+    public ApplicationMain() {
+    }
+
+    public static void main(String[] args) {
+        ...
+        SpringApplication app = new SpringApplication(ApplicationMain.class);
+        ...
+        app.run(args);
+        ...
+    }
+}
+```
