@@ -35,7 +35,7 @@
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
   - [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedMethod.java)
 - 데이터 제어
-  - 설정: 메소드 및 필드드
+  - 설정: 데이터 제공 메소드 및 필드
     - 메소드: [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java)
     - 필드: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java)
 
