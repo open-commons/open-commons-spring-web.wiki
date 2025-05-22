@@ -61,7 +61,7 @@ public class MyController {
   }
 
   @GetMapping(path = "/info/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<Result<<Info>> getInfo(HttpServletRequest request, HttpServletResponse response, @PathVariable("id") @NotEmpty String id) {
+  public ResponseEntity<Result<Info>> getInfo(HttpServletRequest request, HttpServletResponse response, @PathVariable("id") @NotEmpty String id) {
     ...
     return null;
   }
@@ -71,20 +71,17 @@ public class MyController {
 getInfos(...) 메소드를 접근하기 위해서는 사용자는 **\"ROLE_ADMIN\"** 권한을 가져야 하고,\
 getInfo(...) 메소드를 접근하기 위해서는 **"ROLE_ADMIN\"** 또는 **\"ROLE_USER\"** 권한을 가져야 합니다.
 ``` java
-@RestController
-@RequestMapping("/my")
+@Service
 public class MyController {
   ...
-  @GetMapping(path = "/info", produces = MediaType.APPLICATION_JSON_VALUE)
   @AuthorizedMethod ( roles = { "ROLE_ADMIN"}, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
-  public ResponseEntity<Result<List<Info>>> getInfos(HttpServletRequest request, HttpServletResponse response) {
+  public Result<List<Info>> getInfo() {
     ...
     return null;
   }
 
-  @GetMapping(path = "/info/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
   @AuthorizedMethod ( roles = { "ROLE_ADMIN", "ROLE_USER" }, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
-  public ResponseEntity<Result<<Info>> getInfo(HttpServletRequest request, HttpServletResponse response, @PathVariable("id") @NotEmpty String id) {
+  public Result<Info> getInfo(@NotEmpty String id) {
     ...
     return null;
   }
@@ -95,20 +92,17 @@ public class MyController {
 그런데 getInfo(...)의 메소드에 @AuthorizedMethod 어노테이션이 별도로 선언되었기 때문에,\
 getInfo(...) 메소드에 대한 접근은 **"ROLE_ADMIN\"** 뿐만 아니라 **\"ROLE_USER\"** 권한도 가능합니다.
 ``` java
-@RestController
-@RequestMapping("/my")
+@Service
 @AuthorizedMethod ( roles = { "ROLE_ADMIN" }, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
-public class MyController {
+public class MyService{
   ...
-  @GetMapping(path = "/info", produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<Result<List<Info>>> getInfos(HttpServletRequest request, HttpServletResponse response) {
+  public Result<List<Info>> getInfos() {
     ...
     return null;
   }
 
-  @GetMapping(path = "/info/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
   @AuthorizedMethod ( roles = { "ROLE_ADMIN", "ROLE_USER" }, op = Operator.OR, authorityBean = InfoAuthorityProvider.BEAN_QUALIFIER )
-  public ResponseEntity<Result<<Info>> getInfo(HttpServletRequest request, HttpServletResponse response, @PathVariable("id") @NotEmpty String id) {
+  public Result<Info> getInfo(@NotEmpty String id) {
     ...
     return null;
   }
