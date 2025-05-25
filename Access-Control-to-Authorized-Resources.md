@@ -1,3 +1,6 @@
+> [!WARNING]
+> 현재 [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedResponse.java) 와 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/ac/AuthorizedField.java) 관련 내용은 수정 중에 있으므로, 무시하기 바랍니다.
+
 # 📘 목적
 이번 내용은 자원(REST API, 기능, 데이터)에 대한 접근(또는 사용) 권한을 제어하는 기능을 라이브러리 형태로 제공하는 내용을 다룹니다.
 이를 통해서 보안 관련 기능을 개발하는데 있어 일괄적인 방법을 사용하고, 이를 통해 기능개선 및 유지보수를 보다 용이하게 할 수 있기를 기대합니다.
