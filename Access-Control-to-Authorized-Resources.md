@@ -185,6 +185,50 @@ public class MyController {
 ### 📋 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) + [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)는 데이터 유형에 설정할 수 있으며, 이를 통해서 해당 객체가 **권한제어 대상**이라는 것을 적용하고, 데이터에 대한 접근제어는 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 통해서 이루어집니다.
 
+[@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)과 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)는 같은 항목을 같습니다.\
+같은 항목이 2개의 어노테이션에 설정이 되어 있는 경우, [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)에 설정된 값을 사용합니다.
+
+``` java
+public @interface AuthorizedObject {
+
+    /**
+     * 접근권한을 검증하는 Bean 정보를 설정합니다. <br>
+     * 설정되는 Bean은 반드시 {@link IFieldAccessAuthorityProvider}를 구현해야 합니다.
+     *
+     * @see IFieldAccessAuthorityProvider
+     */
+    String authorityBean() default "";
+
+    ...
+
+    /**
+     * 권한제어 기능을 제공하는 Bean 이름(식별정보)을 설정합니다. <br>
+     * 설정되는 Bean은 반드시 {@link IUnauthorizedFieldHandler}를 구현해야 합니다.
+     */
+    String fieldHandleBean() default "";
+}
+
+public @interface AuthorizedField {
+
+    /**
+     * 접근권한을 검증하는 Bean 정보를 설정합니다. <br>
+     * 설정되는 Bean은 반드시 {@link IFieldAccessAuthorityProvider}를 구현해야 합니다.
+     *
+     * @see IFieldAccessAuthorityProvider
+     */
+    String authorityBean() default "";
+
+    ...
+
+    /**
+     * 권한제어 기능을 제공하는 Bean 이름(식별정보)을 설정합니다. <br>
+     * 설정되는 Bean은 반드시 {@link IUnauthorizedFieldHandler}를 구현해야 합니다.
+     */
+    String fieldHandleBean() default "";
+}
+```
+
+
 1. [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) 선언\
 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)가 선언되었고, 권한소유판단 기능을 제공하는 서비스와 권한제어처리 기능을 제공하는 서비스가 설정되었습니다.
 
@@ -207,7 +251,8 @@ public class UserResponseDTO {
 UserResponseDTO 클래스의 <code>email</code> 필드에 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)가 선언되어 있어서, 해당 필드는 권한에 따라 데이터가 처리됩니다.
 
 - 데이터 처리
-  - email: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) (authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER) 에 따라서 Bean 이름이 **AuthorizedFieldProvider.BEAN_QUALIFIER** 인 컴포넌트에 의해서 권한소유를 판단합니다. 그리고 만약에 접근권한이 없는 경우 UserResponseDTO에 선언된 @AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)에 따라서 Bean 이름이 **UnauthorizedFieldHandler.BEAN_QUALIFIER**인 컴포넌트에 의해서 처리가 됩니다.
+  - email: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) (authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER) 에 따라서 Bean 이름이 **AuthorizedFieldProvider.BEAN_QUALIFIER** 인 컴포넌트에 의해서 권한소유를 판단합니다.\
+그리고 만약에 접근권한이 없는 경우 UserResponseDTO에 선언된 @AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)에 따라서 Bean 이름이 **UnauthorizedFieldHandler.BEAN_QUALIFIER**인 컴포넌트에 의해서 처리가 됩니다.
 
 ``` java
 @AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)
