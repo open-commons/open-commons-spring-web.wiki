@@ -17,7 +17,7 @@
   - 적용: [@Controller](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Controller.java), [@RestController](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RestController.java), [@Service](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Service.java) , [@Repository](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Repository.java) , [@Component](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Component.java)
   - 제어: 메소드
 - 데이터 ([Field](https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/Field.html))
-  - 방식: 데이터 유형정보(\<Object\>.class.toString()), 필드이름 (Field.getName())
+  - 방식: 데이터 유형정보({Object}.class.toString()), 필드이름 (Field.getName())
   - 적용: [@Controller](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Controller.java) 또는 [@RestController](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RestController.java)
   - 제어: REST API 메소드 반환 데이터
 
