@@ -17,7 +17,7 @@
   - 적용: [@Controller](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Controller.java), [@RestController](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RestController.java), [@Service](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Service.java) , [@Repository](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Repository.java) , [@Component](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Component.java)
   - 제어: 메소드
 - 데이터 ([Field](https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/Field.html))
-  - 방식: 데이터 유형정보(Class.toString()) + 필드이름 (Field.getName())
+  - 방식: 데이터 유형정보(Class.toString()), 필드이름 (Field.getName())
   - 적용: [@Controller](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/stereotype/Controller.java) 또는 [@RestController](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RestController.java)
   - 제어: REST API 메소드 반환 데이터
 
@@ -34,10 +34,10 @@
     - 클래스: Public 메소드에 일괄 적용
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
   - [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedMethod.java)
-- ~~데이터 제어~~
-  - ~~설정: 데이터 제공 메소드 및 필드~~
-    - ~~메소드: [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedResponse.java)~~
-    - ~~필드: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)~~
+- 데이터 제어
+  - 설정: 데이터 유형 및 필드
+    - 유형: [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)
+    - 필드: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
 
 # 📘개발
 각 어노테이션을 사용하는 방법과 권한제어 기능을 제공하는 내용을 다룹니다.
@@ -182,71 +182,58 @@ public class MyController {
 > @AuthroizedRequest( authorityBean = "{사용자 정의 Bean 이름}") 
 > ```
 
-### ~~📋 [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedResponse.java)~~
-~~[@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedResponse.java)는 메소드에 선언할 수 있으며, 데이터에 대한 접근제어는 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 통해서 이루어집니다.~~
+### 📋 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) + [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
+[@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)는 데이터 유형에 설정할 수 있으며, 이를 통해서 해당 객체가 **권한제어 대상**이라는 것을 적용하고, 데이터에 대한 접근제어는 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 통해서 이루어집니다.
 
-~~1. [@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedResponse.java) 메소드 선언~~\
-~~[@AuthorizedResponse](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedResponse.java)가 getInfo(), getInfos(String)에 선언되었기 때문에 각 메소드의 응답데이터(Result<List<Info>>, Result<Info>)는 접근제어를 적용받습니다.~~
+1. [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) 선언\
+[@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)가 선언되었고, 권한소유판단 기능을 제공하는 서비스와 권한제어처리 기능을 제공하는 서비스가 설정되었습니다.
 
-``` java
-@Service
-public class MyService {
-  ...
-  @AuthorizedResponse
-  public Result<List<Info>> getInfo() {
-    ...
-    return null;
-  }
-
-  @AuthorizedResponse
-  public Result<Info> getInfo(@NotEmpty String id) {
-    ...
-    return null;
-  }
-}
-```
-
-~~2. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) 필드 선언~~\
-~~Info 클래스에는 2개의 필드(addr, mobile)에 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)가 선언되어 있어서, 해당 필드는 권한에 따라 데이터가 처리됩니다.~~
-
-- ~~데이터 처리~~
-  - ~~addr: 사용자가 **\"ROLE_USER\"** 권한을 가지고 있지 않은 경우 mode() 값이 [Mask](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java).Mode.MASK 이기 때문에, [@Masking](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java).Masking 설정에 따라서 처리가 됩니다.~~
-  - ~~mobile: 사용자가 **\"ROLE_USER\"** 또는 **\"ROLE_ADMIN\"** 권한을 하나도 가지고 있지 않은 경우 mode() 값이 [Mask](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java).Mode.NULLIFY 이기 때문에, ```null``` 처리 규칙에 따라서 처리됩니다.~~
+- 권한소유판단 서비스 선언: authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER
+- 권한제어처리 서비스 선언: fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER
 
 ``` java
-public class Info {
-  private String name;
-  @AuthorizedField( roles = { "ROLE_USER" }, op = Operator.OR, mode = Mode.MASK, masking = @Masking(min = 10, paddig = 20, prefix = 0.3, suffix = 0.5, sign = '#') )
-  private String addr;
+@AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)
+public class UserResponseDTO {
+  private String id;
+  private String title;
+  @AuthorizedField
   private String email;
-  @AuthorizedField( roles = { "ROLE_ADMIN", "ROLE_USER" }, op = Operator.OR, mode = Mode.NULLIFY )
-  private String mobile;
+
+  ...
 }
 ```
-> ~~[!IMPORTANT]~~
-> ~~사용자 권한을 기반으로 접근을 제한하기 위해서는 [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/provider/IFieldAccessAuthorityProvider.java)을 구현해야 하고,~~\
-~~해당 Bean 이름을 아래와 같이 설정해야 합니다.~~
+
+2. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) 필드\
+UserResponseDTO 클래스의 <code>email</code> 필드에 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)가 선언되어 있어서, 해당 필드는 권한에 따라 데이터가 처리됩니다.
+
+- 데이터 처리
+  - email: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) (authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER) 에 따라서 Bean 이름이 **AuthorizedFieldProvider.BEAN_QUALIFIER** 인 컴포넌트에 의해서 권한소유를 판단합니다. 그리고 만약에 접근권한이 없는 경우 UserResponseDTO에 선언된 @AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)에 따라서 Bean 이름이 **UnauthorizedFieldHandler.BEAN_QUALIFIER**인 컴포넌트에 의해서 처리가 됩니다.
+
+``` java
+@AuthorizedObject(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER, fieldHandleBean = UnauthorizedFieldHandler.BEAN_QUALIFIER)
+public class UserResponseDTO {
+
+  private String id;
+  private String title;
+  @AuthorizedField(authorityBean = AuthorizedFieldProvider.BEAN_QUALIFIER)
+  private String email;
+  
+  ...
+}
+```
+> [!IMPORTANT]
+> 사용자 권한을 기반으로 접근을 제한하기 위해서는 [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/provider/IFieldAccessAuthorityProvider.java)을 구현해야 하고,\
+해당 Bean 이름을 아래와 같이 설정해야 합니다.
 > ``` java 
 > @AuthroizedField( authorityBean = "{사용자 정의 Bean 이름}") 
 > ```
 
-> ~~[!IMPORTANT]~~
-> ~~응답데이터 처리는 [IAuthorizedResponseHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/IAuthorizedResponseHandler.java)를 구현한 Bean을 아래와 같이 설정합니다.~~
+> [!IMPORTANT]
+> 응답데이터 처리는 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IUnauthorizedFieldHandler.java)를 구현한 Bean을 아래와 같이 설정합니다.
 > ``` java
-> @AuthoirzedResponse( dataHandleBean = "{사용자 정의 Bean 이름}")
+> @AuthoirzedObject( fieldHandleBean= "{사용자 정의 Bean 이름}")
 > ```
-> ~~단, 설정하지 않을 경우 라이브러리 내부적으로 [IAuthorizedResponseHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/IAuthorizedResponseHandler.java)을 구현한 [DefaultAuthorizedResponseHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/DefaultAuthorizedResponseHandler.java)가 적용됩니다.~~
 
-> ~~[!IMPORTANT]~~
-> ~~응답데이터 타입의 필드 처리는 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/IUnauthorizedFieldHandler.java)를 구현한 Bean을 아래와 같이 설정합니다.~~
-> ``` java
-> @AuthorizedField( modeHandleBean = "{사용자 정의 Bean 이름"})
-> ```
-> ~~단, 설정하지 않을 경우 라이브러리 내부적으로 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/IUnauthorizedFieldHandler.java)을 구현한 [DefaultUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/DefaultUnauthorizedFieldHandler.java)가 적용됩니다.~~
-
-~~3. [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java) 메소드 선언~~
-> ~~[!WARNING]~~
-> ~~UnsupportedOperation~~
 
 ## 🔢 적용하기
 서비스 실행 클래스에 [EnableAuthorizedResources](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableAuthorizedResources.java) 어노테이션을 아래와 같이 설정합니다.
