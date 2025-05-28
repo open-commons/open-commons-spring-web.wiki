@@ -34,13 +34,17 @@ public class InvalidInputException extends RuntimeException {}
 
 ---
 
-### 2. `exception-httpstatus-binder` (application.yml)
+### 2. `exception-httpstatus-binder` (open-commons.yml)
 
 ```yaml
-exception-httpstatus-binder:
-  java.lang.IllegalArgumentException: BAD_REQUEST
-  java.lang.NullPointerException: INTERNAL_SERVER_ERROR
-  com.example.auth.UnauthorizedException: UNAUTHORIZED
+open-commons:
+  spring:
+    web:
+      exception-httpstatus-binder:
+        properties:
+          java.lang.IllegalArgumentException: BAD_REQUEST
+          java.lang.NullPointerException: INTERNAL_SERVER_ERROR
+          com.example.auth.UnauthorizedException: UNAUTHORIZED
 ```
 
 ---
