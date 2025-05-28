@@ -130,11 +130,16 @@ error.server.internal=내부 시스템 오류가 발생했습니다.
 public class UserNotFoundException extends RuntimeException {}
 ```
 
-또는 application.yml:
-
+또는 open-commons.yml:
 ```yaml
-exception-httpstatus-binder:
-  com.example.exception.UserNotFoundException: NOT_FOUND
+# 
+open-commons:
+  spring:
+    web:
+      exception-httpstatus-binder:
+        properties:
+          com.example.exception.UserNotFoundException: NOT_FOUND
+          com.example.exception.IllegalAccessException: UNAUTHORIZED
 ```
 
 ## ✅ 메시지 출력 예
