@@ -281,13 +281,13 @@ public class UserResponseDTO {
 
 
 ## 🔢 적용하기
-서비스 실행 클래스에 [EnableAuthorizedResources](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableAuthorizedResources.java) 어노테이션을 아래와 같이 설정합니다.
+서비스 실행 클래스에 [EnableOpenCommonsSpringWeb ](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableOpenCommonsSpringWeb.java) 어노테이션을 아래와 같이 설정합니다.
 ``` java
 @ComponentScan(...)
 @ServletComponentScan
 @SpringBootApplication(...)
 @EnableWebSecurity
-@EnableAuthorizedResources
+@EnableOpenCommonsSpringWeb 
 public class ApplicationMain {
 
     public ApplicationMain() {
