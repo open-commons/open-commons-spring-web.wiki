@@ -6,5 +6,5 @@
 
 - [권한에 따른 자원 접근 제어](https://github.com/open-commons/open-commons-spring-web/wiki/Access-Control-to-Authorized-Resources)
 - [전역 예외처리](https://github.com/open-commons/open-commons-spring-web/wiki/Bindng-for-Exception-and-HttpStatus)
-- [전역 전처리](https://github.com/parkjunhong/open-commons-spring-web/wiki/User-Defined-HandlerInterceptor-%EB%93%B1%EB%A1%9D)
+- [사용자 정의 Handler Interceptor](https://github.com/open-commons/open-commons-spring-web/wiki/User-Defined-HandlerInterceptor)
 
