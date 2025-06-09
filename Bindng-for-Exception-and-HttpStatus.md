@@ -169,3 +169,27 @@ String localizedMessage = messageSource.getMessage(
 
 > 작성자: 박준홍 (parkjunhong77@gmail.com)
 > 프로젝트: open-commons-spring-web
+
+
+## 🔢 적용하기
+서비스 실행 클래스에 [EnableOpenCommonsSpringWeb ](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableOpenCommonsSpringWeb.java) 어노테이션을 아래와 같이 설정합니다.
+``` java
+@ComponentScan(...)
+@ServletComponentScan
+@SpringBootApplication(...)
+@EnableWebSecurity
+@EnableOpenCommonsSpringWeb 
+public class ApplicationMain {
+
+    public ApplicationMain() {
+    }
+
+    public static void main(String[] args) {
+        ...
+        SpringApplication app = new SpringApplication(ApplicationMain.class);
+        ...
+        app.run(args);
+        ...
+    }
+}
+```
