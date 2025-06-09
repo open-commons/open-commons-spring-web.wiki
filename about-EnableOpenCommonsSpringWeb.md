@@ -39,6 +39,35 @@ public class ApplicationMain {
     }
 }
 ```
+> **[EnableOpenCommonsSpringWeb](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableOpenCommonsSpringWeb.java) 코드 일부**
+``` java
+@Documented
+@Inherited
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Import(OpenCommonsSpringWebAutoConfigurationImportSelector.class)
+public @interface EnableOpenCommonsSpringWeb {
+
+    /**
+     * 제외시키고자 하는 Configuration 클래스. <br>
+     * 
+     * <pre>
+     * [개정이력]
+     *      날짜    	| 작성자	|	내용
+     * ------------------------------------------
+     * 2025. 6. 5.		박준홍			최초 작성
+     * </pre>
+     *
+     * @return
+     *
+     * @since 2025. 6. 5.
+     * @version 0.8.0
+     * @author Park, Jun-Hong parkjunhong77@gmail.com
+     */
+    Class<?>[] exclude() default {};
+}
+```
+
 ## 🔢 지원설정 (2025/06/09 기준)
 
 현재 지원하는 자동설정은 다음과 같습니다.
