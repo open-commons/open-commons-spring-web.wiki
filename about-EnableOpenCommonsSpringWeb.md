@@ -73,6 +73,6 @@ public @interface EnableOpenCommonsSpringWeb {
 현재 지원하는 자동설정은 다음과 같습니다.
 
 - [권한에 따른 자원 접근 제어](https://github.com/open-commons/open-commons-spring-web/wiki/Access-Control-to-Authorized-Resources)
-- [전역 서빌릇 기능지원](https://github.com/open-commons/open-commons-spring-web/wiki/Gloabl-Servlet-AutoConfiguration)
+- [전역 Servlet 기능 지원](https://github.com/open-commons/open-commons-spring-web/wiki/Gloabl-Servlet-AutoConfiguration)
 - [전역 예외처리](https://github.com/open-commons/open-commons-spring-web/wiki/Bindng-for-Exception-and-HttpStatus)
 
