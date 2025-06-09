@@ -154,6 +154,35 @@ String localizedMessage = messageSource.getMessage(
 );
 ```
 
+## ✅ 처리하는 클래스. ([DefaultGlobalExceptionHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/method/annotation/DefaultGlobalExceptionHandler.java))
+
+[DefaultGlobalExceptionHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/method/annotation/DefaultGlobalExceptionHandler.java)는 [@ControllerAdvice](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/bind/annotation/ControllerAdvice.java)가 적용되어 전역 처리를 담당합니다. 단, [@Order](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/core/annotation/Order.java)(Ordered.LOWEST_PRECEDENCE)과 같이 우선순위를 최하위로 설정함으로써 사용자수준에서의 전역처리를 우선적으로 처리할 수 있도록 지원합니다.
+
+[@Ordered](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/core/Ordered.java)
+
+``` java
+@ControllerAdvice
+@Order(Ordered.LOWEST_PRECEDENCE)
+public class DefaultGlobalExceptionHandler extends ResponseEntityExceptionHandler {
+
+    public static final String BEAN_QUALIFIER = "open.commons.spring.web.servlet.method.annotation.DefaultGlobalExceptionHandler";
+
+    public static final TripleFunction<WebRequest, Exception, HttpStatus, FIFOMap<String, Object>> FN_CREATE_ENTITY_DEFAULT = WebUtils::createEntity;
+
+    /** {@link RequestBody} 정보 생성 함수 */
+    private final TripleFunction<WebRequest, Exception, HttpStatus, FIFOMap<String, Object>> FN_CREATE_ENTITY;
+
+    /** {@link Throwable}과 {@link HttpStatus} 매핑 정보 */
+    private ExceptionHttpStatusBinder exceptionHttpStatusBinder;
+
+    {이하 중략}
+}
+```
+
+
+
+
+
 ---
 
 # 🛠 향후 고려 사항
