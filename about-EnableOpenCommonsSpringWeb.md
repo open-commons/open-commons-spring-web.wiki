@@ -33,32 +33,6 @@ public class ApplicationMain {
     public static void main(String[] args) {
 
         SpringApplication app = new SpringApplication(ApplicationMain.class);
-
-        app.addListeners(new SpringApplicationListener() {
-
-            /**
-             * @since 2025. 2. 3.
-             * @author Park_Jun_Hong (jhpark@ymtech.co.kr)
-             *
-             * @see open.commons.spring.web.listener.SpringApplicationListener#onApplicationReadyEvent(org.springframework.boot.context.event.ApplicationReadyEvent)
-             */
-            @Override
-            public void onApplicationReadyEvent(ApplicationReadyEvent event) {
-                logger.info(" * * * * * Ready to serve");
-            }
-
-            /**
-             * @since 2025. 2. 3.
-             * @author Park_Jun_Hong (jhpark@ymtech.co.kr)
-             *
-             * @see open.commons.spring.web.listener.SpringApplicationListener#onServletWebServerInitializedEvent(org.springframework.boot.web.servlet.context.ServletWebServerInitializedEvent)
-             */
-            @Override
-            public void onServletWebServerInitializedEvent(ServletWebServerInitializedEvent event) {
-                logger.info(" * * * * * 'Web Server' Started. port={}", event.getWebServer().getPort());
-            }
-        });
-
         app.run(args);
 
         logger.info("[ R U N ] * * * * *");
