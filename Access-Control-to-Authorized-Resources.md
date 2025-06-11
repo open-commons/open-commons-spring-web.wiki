@@ -28,16 +28,17 @@
   - 설정: 클래스 및 메소드
     - 클래스: REST API 기능을 제공하는 모든 Public 메소드에 일괄적용
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
-  - [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java)
+  - 관련 어노테이션: [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java)
 - 기능 제어  ([설정 바로가기](#-authorizedmethod))
   - 설정: 클래스 및 메소드
     - 클래스: Public 메소드에 일괄 적용
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
   - 관련 어노테이션: [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedMethod.java)
-- 데이터 제어 ([설정 바로가기](#-authorizedobject--authorizedfield)
+- 데이터 제어 ([설정 바로가기](#-authorizedobject--authorizedfield))
   - 설정: 데이터 유형 및 필드
-    - 유형: [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)
-    - 필드: [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
+    - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
+    - 필드: 각 필드별로 데이터 처리를 별도로 선언.
+  - 관련 어노테이션: [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
 
 # 📘개발
 각 어노테이션을 사용하는 방법과 권한제어 기능을 제공하는 내용을 다룹니다.
@@ -267,7 +268,7 @@ public class UserResponseDTO {
 }
 ```
 > [!IMPORTANT]
-> 사용자 권한을 기반으로 접근을 제한하기 위해서는 [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/provider/IFieldAccessAuthorityProvider.java)을 구현해야 하고,\
+> 사용자 권한을 기반으로 접근을 제한하기 위해서는 [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IFieldAccessAuthorityProvider.java)을 구현해야 하고,\
 해당 Bean 이름을 아래와 같이 설정해야 합니다.
 > ``` java 
 > @AuthroizedField( authorityBean = "{사용자 정의 Bean 이름}") 
