@@ -296,13 +296,6 @@ public class UserResponseDTO {
 [외부설정 속성]\
 'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
 
-|속성|데이터 유형|설명|비고|
-|---|---|---|---|
-| Full Qualified Name | string | 클래스 전체 경로|예) kr.co.company.dto.UserDTO|
-| Bean Name | string |  Bean 이름 | 일반적인 문자열을 사용할 수 있으며, 소스코드 내의 변수를 사용할 경우 'classpath:'를 이용하여 양식에 맞추어 작성.<br/>일반적인 방법으로 정의) defaultMemberService<br/>classpath를 이용하여 정의) classpath:kr.co.company.service.impl.MemberService.BEAN_QUALIFIER<br/>-                         kr.co.company.service.impl.MemberService 클래스의 public static 변수인 BEAN_QUALIFIER 값을 Bean 이름으로 사용.|
-| Data Handle Type | number | 데이터 처리 방식 | 처리 로직에서 숫자값으로 정의했기 때문에, 처리 방식에 따라 서로 다른 값을 적용 |
-
-**외부설정(application.yml) 예시**
 ``` yaml
 open-commons:
   application:
@@ -319,6 +312,35 @@ open-commons:
               fieldHandleBean:  {string:Bean Name}
               handleType: {number:Data Handle Type}
 ```
+
+|속성|데이터 유형|설명|비고|
+|---|---|---|---|
+| Full Qualified Name | string | 클래스 전체 경로|예) kr.co.company.dto.UserDTO|
+| Bean Name | string |  Bean 이름 | 일반적인 문자열을 사용할 수 있으며, 소스코드 내의 변수를 사용할 경우 'classpath:'를 이용하여 양식에 맞추어 작성.<br/>일반적인 방법으로 정의) defaultMemberService<br/>classpath를 이용하여 정의) classpath:kr.co.company.service.impl.MemberService.BEAN_QUALIFIER<br/>-                         kr.co.company.service.impl.MemberService 클래스의 public static 변수인 BEAN_QUALIFIER 값을 Bean 이름으로 사용.|
+| Data Handle Type | number | 데이터 처리 방식 | 처리 로직에서 숫자값으로 정의했기 때문에, 처리 방식에 따라 서로 다른 값을 적용 |
+
+**외부설정(application.yml) 예시**
+``` yaml
+open-commons:
+  application:
+    authorized-resources:
+      authorizedObjectMetadata:
+        -
+          type: kr.co.ymtech.gis.controller.v1.system.dto.AbstractUserDTO
+          authorityBean: 
+          fieldHandleBean: 
+          fields:
+            - 
+              name: id
+              authorityBean: classpath:open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge.BEAN_QUALIFIER
+              fieldHandleBean: open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler
+              handleType: 9
+```
+**`{Bean Name}` 설명**
+- `authorizedObjectMetadata[0].fieids[0].authorityBean`: 'classpath:'로 시작하는 정보를 설정했기 때문에, Bean 이름은 `open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge` 클래스의 `BEAN_QUALIFIER 변수에 정의된 값
+- `authorizedObjectMetadata[0].fieids[0].fieldHandleBean`: 일반적인 문자열을 설정했기 때문에, Bean 이름은 'open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler'
+
+'classpath:' 형식으로 `{Bean Name}`을 설정하는 경우 코드에서 `{Bean Name}` 이 변경되더라도 해당 변수의 값을 사용하기 때문에 '외부설정 파일'을 내용을 변경하지 않아도 됩니다.
 
 **관련 클래스**
 - [AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java): 메타데이터 상위 클래스
