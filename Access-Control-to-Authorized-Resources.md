@@ -24,17 +24,17 @@
 ## 🔢 어노테이션
 유형별로 어노테이션을 정의하고, [@Aspect](https://github.com/eclipse-aspectj/aspectj/blob/V1_9_7/runtime/src/main/java/org/aspectj/lang/annotation/Aspect.java) 기능을 통해 처리합니다.
 
-- REST API 제어 ([설정 바로가기](#-authorizedrequest))
+- REST API 제어 ([바로가기](#-rest-api-접근권한-authorizedrequest))
   - 설정: 클래스 및 메소드
     - 클래스: REST API 기능을 제공하는 모든 Public 메소드에 일괄적용
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
   - 관련 어노테이션: [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java)
-- 기능 제어  ([설정 바로가기](#-authorizedmethod))
+- 기능 제어  ([바로가기](#-메소드-접근권한-authorizedmethod))
   - 설정: 클래스 및 메소드
     - 클래스: Public 메소드에 일괄 적용
     - 메소드: 메소드별 적용 (클래스에도 적용된 경우 메소드 설정이 우선시 됨)
   - 관련 어노테이션: [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedMethod.java)
-- 데이터 제어 ([설정 바로가기](#-authorizedobject--authorizedfield))
+- 데이터 제어 ([바로가기](#-데이터-필드-접근권한-authorizedobject--authorizedfield))
   - 설정: 데이터 유형 및 필드
     - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
     - 필드: 각 필드별로 데이터 처리를 별도로 선언.
