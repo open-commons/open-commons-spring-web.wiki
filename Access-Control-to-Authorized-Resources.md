@@ -357,8 +357,8 @@ public class ServiceConfiguration {
     // #3. 권한설정 필드
     AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
     afm.setName("id");
-    afm.setAuthorityBean();
-    afm.setFieldHandleBean();
+    afm.setAuthorityBean("...");
+    afm.setFieldHandleBean("...");
     afm.setHandleType(9);
 
     aom.setFields(Arrays.asList(amf));        
