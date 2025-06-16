@@ -39,6 +39,11 @@
     - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
     - 필드: 각 필드별로 데이터 처리를 별도로 선언.
   - 관련 어노테이션: [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
+- 데이터 제어 확장([바로가기](#-데이터-필드-접근권한-확장-외부설정))
+  - 설정: 데이터 유형 및 필드
+    - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
+    - 필드: 각 필드별로 데이터 처리를 별도로 선언.
+  - 관련 기능: '외부설정 (예: applicatio.yml 등)'에 접근권한을 설정하고 이를 처리함.
 
 # 📘개발
 각 어노테이션을 사용하는 방법과 권한제어 기능을 제공하는 내용을 다룹니다.
@@ -279,6 +284,43 @@ public class UserResponseDTO {
 > ``` java
 > @AuthoirzedObject( fieldHandleBean= "{사용자 정의 Bean 이름}")
 > ```
+
+### 📋 데이터 필드 접근권한 확장 (외부설정)
+신규 클래스에 대해서는 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 이용해서 데이터 필드에 대한 접근권한을 설정할 수 있습니다.\
+그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 '외부설정'을 통해서 동일한 기능을 지원합니다.
+
+**외부설정 항목**
+|속성|데이터 유형|설명|비고|
+|---|---|---|---|
+| Full Qualified Name | string | 클래스 전체 경로|예) kr.co.company.dto.UserDTO|
+| Bean Name | string |  Bean 이름 | 일반적인 문자열을 사용할 수 있으며, 소스코드 내의 변수를 사용할 경우 'classpath:'를 이용하여 양식에 맞추어 작성.<br/>일반적인 방법으로 정의) defaultMemberService<br/>classpath를 이용하여 정의) classpath:kr.co.company.service.impl.MemberService.BEAN_QUALIFIER<br/>-                         kr.co.company.service.impl.MemberService 클래스의 public static 변수인 BEAN_QUALIFIER 값을 Bean 이름으로 사용.|
+| Data Handle Type | number | 데이터 처리 방식 | 처리 로직에서 숫자값으로 정의했기 때문에, 처리 방식에 따라 서로 다른 값을 적용 |
+
+**외부설정 예시**
+``` yaml
+open-commons:
+  application:
+    authorized-resources:
+      authorizedObjectMetadata:
+        -
+          type: {string: Class Full Qualified Name}
+          authorityBean: {string:Bean Name}
+          fieldHandleBean:  {string:Bean Name}
+          fields:
+            - 
+              name: {string:Field Name}
+              authorityBean:   {string:Bean Name}
+              fieldHandleBean:  {string:Bean Name}
+              handleType: {number:Data Handle Type}
+```
+
+**관련 클래스**
+[AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java)
+[AuthorizedFieldMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedFieldMetadata.java)
+[AuthorizedObjectMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedObjectMetadata.java)
+[AuthorizedResourcesMetadataConfiguration](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/configuration/AuthorizedResourcesMetadataConfiguration.java)
+[IAuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourcesMetadata.java)
+[AuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/AuthorizedResourcesMetadata.java)
 
 
 ## 🔢 적용하기
