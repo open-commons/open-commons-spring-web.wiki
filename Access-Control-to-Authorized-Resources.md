@@ -287,12 +287,11 @@ public class UserResponseDTO {
 
 ### 📋 데이터 필드 접근권한 확장 (외부설정)
 신규 클래스에 대해서는 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 이용해서 데이터 필드에 대한 접근권한을 설정할 수 있습니다.\
-그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 '외부설정'을 통해서 동일한 기능을 지원합니다.
+그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 springboot 응용프로그램의 설정파일(application.yml, application.properties, 등)에 '외부설정'을 기술함으로써 동일한 기능을 지원합니다.
 
 **외부설정**\
 [외부설정 정의]\
 `open-commons.application.authorized-resources`
-
 
 [외부설정 속성]\
 'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
@@ -303,7 +302,7 @@ public class UserResponseDTO {
 | Bean Name | string |  Bean 이름 | 일반적인 문자열을 사용할 수 있으며, 소스코드 내의 변수를 사용할 경우 'classpath:'를 이용하여 양식에 맞추어 작성.<br/>일반적인 방법으로 정의) defaultMemberService<br/>classpath를 이용하여 정의) classpath:kr.co.company.service.impl.MemberService.BEAN_QUALIFIER<br/>-                         kr.co.company.service.impl.MemberService 클래스의 public static 변수인 BEAN_QUALIFIER 값을 Bean 이름으로 사용.|
 | Data Handle Type | number | 데이터 처리 방식 | 처리 로직에서 숫자값으로 정의했기 때문에, 처리 방식에 따라 서로 다른 값을 적용 |
 
-**외부설정 예시**
+**외부설정(application.yml) 예시**
 ``` yaml
 open-commons:
   application:
