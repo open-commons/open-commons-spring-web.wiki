@@ -43,8 +43,8 @@
 # 📘개발
 각 어노테이션을 사용하는 방법과 권한제어 기능을 제공하는 내용을 다룹니다.
 
-## 🔢 어노테이션 사용법
-### 📋 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java)
+## 🔢 권한 설정
+### 📋 REST API 접근권한 ([@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java))
 [@AuthorizedRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedRequest.java)는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.\
 단, 메소드에는 반드시 [@RequestMapping](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/web/bind/annotation/RequestMapping.java)이 선언되어야 적용이 됩니다.
 
@@ -111,7 +111,7 @@ public class MyController {
 > @AuthroizedRequest( authorityBean = "{사용자 정의 Bean 이름}") 
 > ```
 
-### 📋 [@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedMethod.java)
+### 📋 메소드 접근권한 ([@AuthorizedMethod](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedMethod.java))
 @AuthorizedMethod는 클래스와 메소드에 선언할 수 있으며, **클래스와 메소드에 모두 선언된 경우 메소드에 선언된 내용을 적용**합니다.
 
 1. 클래스 선언\
@@ -183,7 +183,7 @@ public class MyService{
 > @AuthroizedMethod( authorityBean = "{사용자 정의 Bean 이름}") 
 > ```
 
-### 📋 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) + [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
+### 📋 데이터 필드 접근권한 ([@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) + [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java))
 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)는 데이터 유형에 설정할 수 있으며, 이를 통해서 해당 객체가 **권한제어 대상**이라는 것을 적용하고, 데이터에 대한 접근제어는 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 통해서 이루어집니다.
 
 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)과 [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)는 같은 항목을 같습니다.\
