@@ -354,6 +354,8 @@ public class ServiceConfiguration {
     // #2. 권한설정 데이터 유형 
     AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
     aom.setType(AbstractUserDTO.class);
+    aom.setAuthorityBean("...");
+    aom.setFieldHandleBean("...");
     // #3. 권한설정 필드
     AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
     afm.setName("id");
