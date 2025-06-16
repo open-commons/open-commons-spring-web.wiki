@@ -289,7 +289,14 @@ public class UserResponseDTO {
 신규 클래스에 대해서는 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 이용해서 데이터 필드에 대한 접근권한을 설정할 수 있습니다.\
 그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 '외부설정'을 통해서 동일한 기능을 지원합니다.
 
-**외부설정 항목**
+**외부설정**\
+[외부설정 정의]\
+`open-commons.application.authorized-resources`
+
+
+[외부설정 속성]\
+'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
+
 |속성|데이터 유형|설명|비고|
 |---|---|---|---|
 | Full Qualified Name | string | 클래스 전체 경로|예) kr.co.company.dto.UserDTO|
@@ -315,13 +322,12 @@ open-commons:
 ```
 
 **관련 클래스**
-[AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java)
-[AuthorizedFieldMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedFieldMetadata.java)
-[AuthorizedObjectMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedObjectMetadata.java)
-[AuthorizedResourcesMetadataConfiguration](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/configuration/AuthorizedResourcesMetadataConfiguration.java)
-[IAuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourcesMetadata.java)
-[AuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/AuthorizedResourcesMetadata.java)
-
+- [AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java): 메타데이터 상위 클래스
+- [AuthorizedFieldMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedFieldMetadata.java): 필드 메타데이터 클래스
+- [AuthorizedObjectMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedObjectMetadata.java): 데이터 유형 메타데이터 클래스
+- [AuthorizedResourcesMetadataConfiguration](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/configuration/AuthorizedResourcesMetadataConfiguration.java): 메타데이터 설정 클래스
+- [IAuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourcesMetadata.java): 메타데이터 기능 제공 인터페이스
+- [AuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/AuthorizedResourcesMetadata.java): 메타데이터 기능 제공 구현 클래스
 
 ## 🔢 적용하기
 서비스 실행 클래스에 [EnableOpenCommonsSpringWeb ](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableOpenCommonsSpringWeb.java) 어노테이션을 아래와 같이 설정합니다.
