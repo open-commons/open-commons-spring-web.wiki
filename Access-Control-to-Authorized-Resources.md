@@ -39,7 +39,7 @@
     - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
     - 필드: 각 필드별로 데이터 처리를 별도로 선언.
   - 관련 어노테이션: [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)
-- 데이터 제어 확장([바로가기](#-데이터-필드-접근권한-확장-외부설정))
+- 데이터 제어 확장([바로가기](#-데이터-필드-접근권한-확장-메타설정))
   - 설정: 데이터 유형 및 필드
     - 유형: 데이터 유형에 선언함으로써 모든 필드에 대해서 일괄 적용.
     - 필드: 각 필드별로 데이터 처리를 별도로 선언.
@@ -285,15 +285,15 @@ public class UserResponseDTO {
 > @AuthoirzedObject( fieldHandleBean= "{사용자 정의 Bean 이름}")
 > ```
 
-### 📋 데이터 필드 접근권한 확장 (외부설정)
+### 📋 데이터 필드 접근권한 확장 (메타설정)
 신규 클래스에 대해서는 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 이용해서 데이터 필드에 대한 접근권한을 설정할 수 있습니다.\
-그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 springboot 응용프로그램의 설정파일(application.yml, application.properties, 등)에 '외부설정'을 기술함으로써 동일한 기능을 지원합니다.
+그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 springboot 응용프로그램의 설정파일(application.yml, application.properties, 등)이나 메타클래스를 이용하여 기술함으로써 동일한 기능을 지원합니다.
 
-**외부설정**\
-[외부설정 정의]\
+**파일 설정**\
+[메타설정 정의]\
 `open-commons.application.authorized-resources`
 
-[외부설정 속성]\
+[메타설정 속성]\
 'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
 
 ``` yaml
@@ -319,7 +319,7 @@ open-commons:
 | Bean Name | string |  Bean 이름 | 일반적인 문자열을 사용할 수 있으며, 소스코드 내의 변수를 사용할 경우 'classpath:'를 이용하여 양식에 맞추어 작성.<br/>일반적인 방법으로 정의) defaultMemberService<br/>classpath를 이용하여 정의) classpath:kr.co.company.service.impl.MemberService.BEAN_QUALIFIER<br/>-                         kr.co.company.service.impl.MemberService 클래스의 public static 변수인 BEAN_QUALIFIER 값을 Bean 이름으로 사용.|
 | Data Handle Type | number | 데이터 처리 방식 | 처리 로직에서 숫자값으로 정의했기 때문에, 처리 방식에 따라 서로 다른 값을 적용 |
 
-**외부설정(application.yml) 예시**
+**메타설정(application.yml) 예시**
 ``` yaml
 open-commons:
   application:
@@ -341,6 +341,37 @@ open-commons:
 - `authorizedObjectMetadata[0].fieids[0].fieldHandleBean`: 일반적인 문자열을 설정했기 때문에, Bean 이름은 'open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler'
 
 'classpath:' 형식으로 `{Bean Name}`을 설정하는 경우 코드에서 `{Bean Name}` 이 변경되더라도 해당 변수의 값을 사용하기 때문에 '외부설정 파일'을 내용을 변경하지 않아도 됩니다.
+
+**클래스 설정**
+``` java
+@Configuration
+public class ServiceConfiguration {
+
+  @Bean
+  public IAuthorizedResourceMetadata authorizedResourceMetadata(){
+    // #1. Bean 서비스 정의
+    IAuthorizedResourceMetadata arm = new AuthorizedResourceMetadata();
+    // #2. 권한설정 데이터 유형 
+    AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
+    aom.setType(AbstractUserDTO.class);
+    // #3. 권한설정 필드
+    AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
+    afm.setName("id");
+    afm.setAuthorityBean();
+    afm.setFieldHandleBean();
+    afm.setHandleType(9);
+
+    aom.setFields(Arrays.asList(amf));        
+
+    arm.setAuthorizedObjectMetadata(Arrays.asList(aom));
+
+    return arm;
+  }
+}
+
+```
+
+
 
 **관련 클래스**
 - [AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java): 메타데이터 상위 클래스
