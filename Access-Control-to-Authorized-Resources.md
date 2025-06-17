@@ -350,7 +350,7 @@ open-commons:
         AuthorizedResourcesMetadata arm = new AuthorizedResourcesMetadata();
         // #2. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
-        aom.setType(VacationHistoryResDTO.class.getName());
+        aom.setType(VacationHistoryResDTO.class);
         aom.setAuthorityBean("...");
         aom.setFieldHandleBean("...");
         // #3. 권한설정 필드
