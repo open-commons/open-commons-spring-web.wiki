@@ -345,7 +345,7 @@ open-commons:
 @Configuration
 public class AuthorizedObjectConfiguration{
     @Bean
-    public AuthorizedObjectMetadata authorizedObjectMetadata() {
+    public AuthorizedObjectMetadata authorizedObjectMetadata1() {
         // #1. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
         aom.setType(VacationHistoryResDTO.class);
