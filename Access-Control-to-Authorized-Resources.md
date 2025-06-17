@@ -365,7 +365,8 @@ public class AuthorizedObjectConfiguration{
         aom.setType(VacationHistoryResDTO.class);
         // #2. 권한설정 필드
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-        afm.setName("deptNamereason");
+        afm.setName("deptName");
+        afm.setHandleType(9);
 
         aom.setFields(Arrays.asList(afm));
 
