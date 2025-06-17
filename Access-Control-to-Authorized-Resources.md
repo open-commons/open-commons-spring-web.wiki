@@ -299,18 +299,17 @@ public class UserResponseDTO {
 ``` yaml
 open-commons:
   application:
-    authorized-resources:
-      authorizedObjectMetadata:
-        -
-          type: {string: Class Full Qualified Name}
-          authorityBean: {string:Bean Name}
-          fieldHandleBean:  {string:Bean Name}
-          fields:
-            - 
-              name: {string:Field Name}
-              authorityBean:   {string:Bean Name}
-              fieldHandleBean:  {string:Bean Name}
-              handleType: {number:Data Handle Type}
+    authorized-object-metadata:
+      -
+        type: {string: Class Full Qualified Name}
+        authorityBean: {string:Bean Name}
+        fieldHandleBean:  {string:Bean Name}
+        fields:
+          - 
+            name: {string:Field Name}
+            authorityBean:   {string:Bean Name}
+            fieldHandleBean:  {string:Bean Name}
+            handleType: {number:Data Handle Type}
 ```
 
 |속성|데이터 유형|설명|비고|
@@ -323,18 +322,17 @@ open-commons:
 ``` yaml
 open-commons:
   application:
-    authorized-resources:
-      authorizedObjectMetadata:
-        -
-          type: kr.co.ymtech.gis.controller.v1.system.dto.AbstractUserDTO
-          authorityBean: 
-          fieldHandleBean: 
-          fields:
-            - 
-              name: id
-              authorityBean: classpath:open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge.BEAN_QUALIFIER
-              fieldHandleBean: open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler
-              handleType: 9
+    authorized-object-metadata:
+      -
+        type: kr.co.ymtech.gis.controller.v1.system.dto.AbstractUserDTO
+        authorityBean: 
+        fieldHandleBean: 
+        fields:
+          - 
+            name: id
+            authorityBean: classpath:open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge.BEAN_QUALIFIER
+            fieldHandleBean: open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler
+            handleType: 9
 ```
 **`{Bean Name}` 설명**
 - `authorizedObjectMetadata[0].fieids[0].authorityBean`: 'classpath:'로 시작하는 정보를 설정했기 때문에, Bean 이름은 `open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge` 클래스의 `BEAN_QUALIFIER 변수에 정의된 값
@@ -344,31 +342,37 @@ open-commons:
 
 **클래스 설정**
 ``` java
+@Configuration
+public class AuthorizedObjectConfiguration{
     @Bean
-    public IAuthorizedResourcesMetadata authorizedResourceMetadata() {
-        // #1. Bean 서비스 정의
-        AuthorizedResourcesMetadata arm = new AuthorizedResourcesMetadata();
-        // #2. 권한설정 데이터 유형
+    public AuthorizedObjectMetadata authorizedObjectMetadata() {
+        // #1. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
         aom.setType(VacationHistoryResDTO.class);
-        aom.setAuthorityBean("...");
-        aom.setFieldHandleBean("...");
-        // #3. 권한설정 필드
+        // #2. 권한설정 필드
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-        afm.setName("id");
-        afm.setAuthorityBean("...");
-        afm.setFieldHandleBean("...");
+        afm.setName("reason");
         afm.setHandleType(9);
 
         aom.setFields(Arrays.asList(afm));
-
-        arm.setAuthorizedObjectMetadata(Arrays.asList(aom));
-
-        return arm;
+        return aom;
     }
+
+    @Bean
+    public AuthorizedObjectMetadata authorizedObjectMetadata2() {
+        // #1. 권한설정 데이터 유형
+        AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
+        aom.setType(VacationHistoryResDTO.class);
+        // #2. 권한설정 필드
+        AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
+        afm.setName("deptNamereason");
+
+        aom.setFields(Arrays.asList(afm));
+
+        return aom;
+    }
+}
 ```
-
-
 
 **관련 클래스**
 - [AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java): 메타데이터 상위 클래스
