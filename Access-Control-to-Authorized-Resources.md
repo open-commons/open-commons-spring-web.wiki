@@ -344,33 +344,28 @@ open-commons:
 
 **클래스 설정**
 ``` java
-@Configuration
-public class ServiceConfiguration {
+    @Bean
+    public IAuthorizedResourcesMetadata authorizedResourceMetadata() {
+        // #1. Bean 서비스 정의
+        AuthorizedResourcesMetadata arm = new AuthorizedResourcesMetadata();
+        // #2. 권한설정 데이터 유형
+        AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
+        aom.setType(VacationHistoryResDTO.class.getName());
+        aom.setAuthorityBean("...");
+        aom.setFieldHandleBean("...");
+        // #3. 권한설정 필드
+        AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
+        afm.setName("id");
+        afm.setAuthorityBean("...");
+        afm.setFieldHandleBean("...");
+        afm.setHandleType(9);
 
-  @Bean
-  public IAuthorizedResourceMetadata authorizedResourceMetadata(){
-    // #1. Bean 서비스 정의
-    IAuthorizedResourceMetadata arm = new AuthorizedResourceMetadata();
-    // #2. 권한설정 데이터 유형 
-    AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
-    aom.setType(AbstractUserDTO.class);
-    aom.setAuthorityBean("...");
-    aom.setFieldHandleBean("...");
-    // #3. 권한설정 필드
-    AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-    afm.setName("id");
-    afm.setAuthorityBean("...");
-    afm.setFieldHandleBean("...");
-    afm.setHandleType(9);
+        aom.setFields(Arrays.asList(afm));
 
-    aom.setFields(Arrays.asList(amf));        
+        arm.setAuthorizedObjectMetadata(Arrays.asList(aom));
 
-    arm.setAuthorizedObjectMetadata(Arrays.asList(aom));
-
-    return arm;
-  }
-}
-
+        return arm;
+    }
 ```
 
 
