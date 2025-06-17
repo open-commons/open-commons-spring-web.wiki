@@ -303,12 +303,12 @@ open-commons:
       -
         type: {string: Class Full Qualified Name}
         authorityBean: {string:Bean Name}
-        fieldHandleBean:  {string:Bean Name}
+        fieldHandleBean: {string:Bean Name}
         fields:
           - 
             name: {string:Field Name}
-            authorityBean:   {string:Bean Name}
-            fieldHandleBean:  {string:Bean Name}
+            authorityBean: {string:Bean Name}
+            fieldHandleBean: {string:Bean Name}
             handleType: {number:Data Handle Type}
 ```
 
