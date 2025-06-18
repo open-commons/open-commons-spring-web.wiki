@@ -350,6 +350,8 @@ open-commons:
 ``` java
 @Configuration
 public class AuthorizedObjectConfiguration{
+
+    // 직접 객체 생성 방식
     @Bean
     public AuthorizedObjectMetadata authorizedObjectMetadata1() {
         // #1. 권한설정 데이터 유형
@@ -359,25 +361,26 @@ public class AuthorizedObjectConfiguration{
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
         afm.setName("reason");
         afm.setHandleType(9);
-
-        aom.setFields(Arrays.asList(afm));
+        AuthorizedFieldMetadata afm1 = new AuthorizedFieldMetadata();
+        afm1.setName("deptName");
+        afm1.setHandleType(9);
+        // #3. 데이터에 설정
+        aom.setFields(Arrays.asList(afm, afm1));
         return aom;
     }
 
+    // Builder 방식
     @Bean
-    public AuthorizedObjectMetadata authorizedObjectMetadata2() {
-        // #1. 권한설정 데이터 유형
-        AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
-        aom.setType(VacationHistoryResDTO.class);
-        // #2. 권한설정 필드
-        AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-        afm.setName("deptName");
-        afm.setHandleType(9);
-
-        aom.setFields(Arrays.asList(afm));
-
+    AuthorizedObjectMetadata authorizedObjectMetadata2() {
+        AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
+        AuthorizedObjectMetadata aom = builder //
+                .object().type(VacationHistoryResDTO.class) //
+                .field().name("deptName").handleType(9) //
+                .field().name("reason").handleType(9) //
+                .build();
         return aom;
     }
+
 }
 ```
 
