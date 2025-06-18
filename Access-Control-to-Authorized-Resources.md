@@ -231,6 +231,12 @@ public @interface AuthorizedField {
      * 설정되는 Bean은 반드시 {@link IUnauthorizedFieldHandler}를 구현해야 합니다.
      */
     String fieldHandleBean() default "";
+
+    /**
+     * 데이터 처리 방식 <br>
+     * 데이터 유형(class)와 필드(field)에 값에 따라 {@link #authorityBean()}의 결과를 이용하지 않고, 강제적으로 처리 방식을 설정할 때 이용합니다.
+     */
+    int handleType() default NO_ASSINGED_HANDLE_TYPE;
 }
 ```
 
