@@ -391,6 +391,7 @@ public class AuthorizedObjectConfiguration{
 - [AuthorizedResourcesMetadataConfiguration](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/configuration/AuthorizedResourcesMetadataConfiguration.java): 메타데이터 설정 클래스
 - [IAuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourcesMetadata.java): 메타데이터 기능 제공 인터페이스
 - [AuthorizedResourcesMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/AuthorizedResourcesMetadata.java): 메타데이터 기능 제공 구현 클래스
+- [AuthorizedMetadataBuilder](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadataBuilder): Authorized(Object/Field) Metadata Builder 클래스 
 
 ## 🔢 적용하기
 서비스 실행 클래스에 [EnableOpenCommonsSpringWeb ](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/autoconfigure/EnableOpenCommonsSpringWeb.java) 어노테이션을 아래와 같이 설정합니다.
