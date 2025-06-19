@@ -352,29 +352,27 @@ open-commons:
 **클래스 설정**
 ``` java
 @Configuration
-public class AuthorizedObjectConfiguration{
-
+public class AuthorizedObjectConfiguration {
     // 직접 객체 생성 방식
     @Bean
     public AuthorizedObjectMetadata authorizedObjectMetadata1() {
         // #1. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
-        aom.setType(VacationHistoryResDTO.class);
-        aom.setAuthorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER);
+        aom.setType(AbstractUserDTO.class);
+        aom.setFieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER);
         // #2. 권한설정 필드
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-        afm.setName("reason");
-        afm.setFieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler");
-        afm.setHandleType(9);
+        afm.setName("id");
+        afm.setHandleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION);
         AuthorizedFieldMetadata afm1 = new AuthorizedFieldMetadata();
-        afm1.setName("deptName");
-        afm1.setFieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler");
-        afm1.setHandleType(9);
+        afm1.setName("email");
+        afm1.setFieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER);
+        afm1.setHandleType(ForcedUnintelligibleHandleType.STRING);
         // #3. 데이터에 설정
         aom.setFields(Arrays.asList(afm, afm1));
         return aom;
     }
-
+	
     // Builder 방식
     @Bean
     List<AuthorizedObjectMetadata> processSystemDTO() {
@@ -394,7 +392,6 @@ public class AuthorizedObjectConfiguration{
 
         return Arrays.asList(userDtoAom);
     }
-
 }
 ```
 
