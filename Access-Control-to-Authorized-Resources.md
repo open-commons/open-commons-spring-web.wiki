@@ -240,6 +240,9 @@ public @interface AuthorizedField {
 }
 ```
 
+> [!Important]
+> [@AuthorizedField#handleType()](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)의 값이 설정된 경우  [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IFieldAccessAuthorityProvider.java)를 거치지 않고 바로 설정된 값이 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IUnauthorizedFieldHandler.java)에 전달됩니다.
+
 
 1. [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) 선언\
 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java)가 선언되었고, 권한소유판단 기능을 제공하는 서비스와 권한제어처리 기능을 제공하는 서비스가 설정되었습니다.
@@ -357,12 +360,15 @@ public class AuthorizedObjectConfiguration{
         // #1. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
         aom.setType(VacationHistoryResDTO.class);
+        aom.setAuthorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER);
         // #2. 권한설정 필드
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
         afm.setName("reason");
+        afm.setFieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler");
         afm.setHandleType(9);
         AuthorizedFieldMetadata afm1 = new AuthorizedFieldMetadata();
         afm1.setName("deptName");
+        afm1.setFieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler");
         afm1.setHandleType(9);
         // #3. 데이터에 설정
         aom.setFields(Arrays.asList(afm, afm1));
@@ -374,9 +380,9 @@ public class AuthorizedObjectConfiguration{
     AuthorizedObjectMetadata authorizedObjectMetadata2() {
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
         AuthorizedObjectMetadata aom = builder //
-                .object().type(VacationHistoryResDTO.class) //
-                .field().name("deptName").handleType(9) //
-                .field().name("reason").handleType(9) //
+                .object().type(VacationHistoryResDTO.class).authorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
+                .field().name("deptName").fieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler").handleType(9) //
+                .field().name("reason").fieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler").handleType(9) //
                 .build();
         return aom;
     }
