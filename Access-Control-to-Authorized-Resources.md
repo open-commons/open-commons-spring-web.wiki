@@ -377,14 +377,22 @@ public class AuthorizedObjectConfiguration{
 
     // Builder 방식
     @Bean
-    AuthorizedObjectMetadata authorizedObjectMetadata2() {
+    List<AuthorizedObjectMetadata> processSystemDTO() {
+
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
-        AuthorizedObjectMetadata aom = builder //
-                .object().type(VacationHistoryResDTO.class).authorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
-                .field().name("deptName").fieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler").handleType(9) //
-                .field().name("reason").fieldHandleBean("open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler").handleType(9) //
+
+        AuthorizedObjectMetadata userDtoAom = builder.object()//
+                .type(AbstractUserDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("id") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .field(b -> b //
+                        .name("email") //
+                        .fieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER) //
+                        .handleType(ForcedUnintelligibleHandleType.STRING)) //
                 .build();
-        return aom;
+
+        return Arrays.asList(userDtoAom);
     }
 
 }
