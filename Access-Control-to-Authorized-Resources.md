@@ -241,7 +241,7 @@ public @interface AuthorizedField {
 ```
 
 > [!Important]
-> [AuthorizedField#handleType()](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java#L130)의 값이 설정된 경우  [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IFieldAccessAuthorityProvider.java)를 거치지 않고 바로 설정된 값이 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IUnauthorizedFieldHandler.java)에 전달됩니다.
+> [AuthorizedField#handleType()](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)의 값이 설정된 경우  [IFieldAccessAuthorityProvider](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IFieldAccessAuthorityProvider.java)를 거치지 않고 바로 설정된 값이 [IUnauthorizedFieldHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IUnauthorizedFieldHandler.java)에 전달됩니다.
 
 
 1. [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java) 선언\
