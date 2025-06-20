@@ -298,12 +298,14 @@ public class UserResponseDTO {
 신규 클래스에 대해서는 [@AuthorizedObject](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedObject.java), [@AuthorizedField](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/AuthorizedField.java)를 이용해서 데이터 필드에 대한 접근권한을 설정할 수 있습니다.\
 그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 springboot 응용프로그램의 설정파일(application.yml, application.properties, 등)이나 메타클래스를 이용하여 기술함으로써 동일한 기능을 지원합니다.
 
-**파일 설정**\
+**파일 설정**
 > 메타설정 정의
+
 `open-commons.application.authorized-resources`
 
 > 메타설정 속성
-'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
+
+`authorizedObjectMetadata` 이름으로 '외부설정이름' 하위에 작성을 합니다.
 
 ``` yaml
 open-commons:
