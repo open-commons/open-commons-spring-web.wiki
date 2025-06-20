@@ -350,55 +350,157 @@ open-commons:
 'classpath:' 형식으로 `{Bean Name}`을 설정하는 경우 코드에서 `{Bean Name}` 이 변경되더라도 해당 변수의 값을 사용하기 때문에 '외부설정 파일'을 내용을 변경하지 않아도 됩니다.
 
 **클래스 설정**
+아래 코드는 3가지가 모두 동일하게 동작하는 코드입니다.
+
+> 직접 생성
 ``` java
 @Configuration
 public class AuthorizedObjectConfiguration {
-    // 직접 객체 생성 방식
     @Bean
-    public AuthorizedObjectMetadata authorizedObjectMetadata1() {
-        // #1. 권한설정 데이터 유형
-        AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
-        aom.setType(AbstractUserDTO.class);
-		aom.setAuthorityBean(DefaultAuthorityProvider.BEAN_QUALIFIER);
-        aom.setFieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER);
-        // #2. 권한설정 필드
-        AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
-        afm.setName("id");
-        afm.setHandleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION);
-        AuthorizedFieldMetadata afm1 = new AuthorizedFieldMetadata();
-        afm1.setName("email");
-		afm1.setAuthorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
-        afm1.setFieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER);
-        afm1.setHandleType(ForcedUnintelligibleHandleType.STRING);
-        // #3. 데이터에 설정
-        aom.setFields(Arrays.asList(afm, afm1));
-        return aom;
-    }
-	
-    // Builder 방식
-    @Bean
-    List<AuthorizedObjectMetadata> processSystemDTO() {
+    AuthorizedObjectMetadata processSystemDTO() {
 
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
 
-        AuthorizedObjectMetadata userDtoAom = builder.object()//
-                .type(AbstractUserDTO.class)
-				.authorityBean(DefaultAuthorityProvider.BEAN_QUALIFIER) //
-				.fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+        AuthorizedObjectMetadata meta = builder.object()//
+                .type(AbstractUserDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
                 .field(b -> b //
                         .name("id") //
                         .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
-                .field(b -> b //
-                        .name("email") //
-						.authorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
-                        .fieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER) //
-                        .handleType(ForcedUnintelligibleHandleType.STRING)) //
                 .build();
 
-        return Arrays.asList(userDtoAom);
+        return meta;
+    }
+
+    @Bean
+    AuthorizedObjectMetadata processGrafanaResonseDTO() {
+
+        AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
+
+        AuthorizedObjectMetadata meta = builder.object()//
+                .type(GrafanaResponseDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("userId") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .field(b -> b //
+                        .name("uuid") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .build();
+
+        return meta;
+    }
+
+    @Bean
+    AuthorizedObjectMetadata processGrafanaDetailsResponseDTO() {
+
+        AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
+
+        AuthorizedObjectMetadata meta = builder.object()//
+                .type(GrafanaDetailsResponseDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("userId") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .field(b -> b //
+                        .name("uuid") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .build();
+
+        return meta;
     }
 }
 ```
+
+> Builder (개별 생성)
+```
+@Configuration
+public class AuthorizedObjectConfiguration {
+    @Bean
+    List<AuthorizedObjectMetadata> processSystemDTO2() {
+
+        AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
+
+        AuthorizedObjectMetadata userDto = builder.object()//
+                .type(AbstractUserDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("id") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .build();
+
+        AuthorizedObjectMetadata grafanaResDto = builder.object()//
+                .type(GrafanaResponseDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("userId") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .field(b -> b //
+                        .name("uuid") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .build();
+
+        AuthorizedObjectMetadata grafanaDetailsResDto = builder.object()//
+                .type(GrafanaDetailsResponseDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .field(b -> b //
+                        .name("userId") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .field(b -> b //
+                        .name("uuid") //
+                        .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
+                .build();
+
+        return Arrays.asList(userDto, grafanaResDto, grafanaDetailsResDto);
+    }
+}
+```
+
+> Builder (일괄 생성)
+```
+@Configuration
+public class AuthorizedObjectConfiguration {
+    @Bean
+    List<AuthorizedObjectMetadata> processGrafanaRequestDTO() {
+
+        AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
+
+        List<AuthorizedObjectMetadata> meta = builder.objects() //
+                .object(ob -> ob //
+                        .type(AbstractUserDTO.class)//
+                        .fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                        .field(fb -> fb //
+                                .name("id") //
+                                .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION) //
+                        ) //
+                ) //
+                .object(ob -> ob //
+                        .type(GrafanaResponseDTO.class) //
+                        .fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                        .field(b -> b //
+                                .name("userId") //
+                                .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION) //
+                        ) //
+                        .field(b -> b //
+                                .name("uuid") //
+                                .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION) //
+                        ) //
+                ) //
+                .object(ob -> ob //
+                        .type(GrafanaDetailsResponseDTO.class) //
+                        .fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                        .field(b -> b //
+                                .name("userId") //
+                                .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION) //
+                        ) //
+                        .field(b -> b //
+                                .name("uuid") //
+                                .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION) //
+                        ) //
+                ) //
+                .build();
+
+        return meta;
+    }
+}
+```
+
+
+
 
 **관련 클래스**
 - [AuthorizedMetadata](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/authority/metadata/AuthorizedMetadata.java): 메타데이터 상위 클래스
