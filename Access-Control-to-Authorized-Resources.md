@@ -359,6 +359,7 @@ public class AuthorizedObjectConfiguration {
         // #1. 권한설정 데이터 유형
         AuthorizedObjectMetadata aom = new AuthorizedObjectMetadata();
         aom.setType(AbstractUserDTO.class);
+		aom.setAuthorityBean(DefaultAuthorityProvider.BEAN_QUALIFIER);
         aom.setFieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER);
         // #2. 권한설정 필드
         AuthorizedFieldMetadata afm = new AuthorizedFieldMetadata();
@@ -366,6 +367,7 @@ public class AuthorizedObjectConfiguration {
         afm.setHandleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION);
         AuthorizedFieldMetadata afm1 = new AuthorizedFieldMetadata();
         afm1.setName("email");
+		afm1.setAuthorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
         afm1.setFieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER);
         afm1.setHandleType(ForcedUnintelligibleHandleType.STRING);
         // #3. 데이터에 설정
@@ -380,12 +382,15 @@ public class AuthorizedObjectConfiguration {
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
 
         AuthorizedObjectMetadata userDtoAom = builder.object()//
-                .type(AbstractUserDTO.class).fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
+                .type(AbstractUserDTO.class)
+				.authorityBean(DefaultAuthorityProvider.BEAN_QUALIFIER) //
+				.fieldHandleBean(SystemMessagePostProcessor.BEAN_QUALIFIER) //
                 .field(b -> b //
                         .name("id") //
                         .handleType(SystemMessagePostProcessor.HANDLE_TYPE_UUID_BY_SESSION)) //
                 .field(b -> b //
                         .name("email") //
+						.authorityBean(ForcedUnintelligibleJudge.BEAN_QUALIFIER) //
                         .fieldHandleBean(ForcedUnintelligibleHandler.BEAN_QUALIFIER) //
                         .handleType(ForcedUnintelligibleHandleType.STRING)) //
                 .build();
