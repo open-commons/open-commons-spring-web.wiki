@@ -299,10 +299,10 @@ public class UserResponseDTO {
 그러나 기존에 있던 클래스에 대해서는 데이터 접근권한을 적용하는데 어려움이 있어, 이를 해소하기 위해서 springboot 응용프로그램의 설정파일(application.yml, application.properties, 등)이나 메타클래스를 이용하여 기술함으로써 동일한 기능을 지원합니다.
 
 **파일 설정**\
-[메타설정 정의]\
+> 메타설정 정의
 `open-commons.application.authorized-resources`
 
-[메타설정 속성]\
+> 메타설정 속성
 'authorizedObjectMetadata' 이름으로 '외부설정이름' 하위에 작성을 합니다.
 
 ``` yaml
@@ -343,13 +343,13 @@ open-commons:
             fieldHandleBean: open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler
             handleType: 9
 ```
-**`{Bean Name}` 설명**
+> `{Bean Name}`
 - `authorizedObjectMetadata[0].fieids[0].authorityBean`: 'classpath:'로 시작하는 정보를 설정했기 때문에, Bean 이름은 `open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleJudge` 클래스의 `BEAN_QUALIFIER 변수에 정의된 값
 - `authorizedObjectMetadata[0].fieids[0].fieldHandleBean`: 일반적인 문자열을 설정했기 때문에, Bean 이름은 'open.commons.spring.web.beans.authority.forced.ForcedUnintelligibleHandler'
 
 'classpath:' 형식으로 `{Bean Name}`을 설정하는 경우 코드에서 `{Bean Name}` 이 변경되더라도 해당 변수의 값을 사용하기 때문에 '외부설정 파일'을 내용을 변경하지 않아도 됩니다.
 
-**클래스 설정**
+**클래스 설정**\
 아래 코드는 3가지가 모두 동일하게 동작하는 코드입니다.
 
 > 직접 생성
