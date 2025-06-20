@@ -357,7 +357,7 @@ open-commons:
 @Configuration
 public class AuthorizedObjectConfiguration {
     @Bean
-    AuthorizedObjectMetadata processSystemDTO() {
+    AuthorizedObjectMetadata processDTO() {
 
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
 
@@ -410,11 +410,11 @@ public class AuthorizedObjectConfiguration {
 ```
 
 > Builder (개별 생성)
-```
+``` java
 @Configuration
 public class AuthorizedObjectConfiguration {
     @Bean
-    List<AuthorizedObjectMetadata> processSystemDTO2() {
+    List<AuthorizedObjectMetadata> processDTO() {
 
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
 
@@ -451,11 +451,11 @@ public class AuthorizedObjectConfiguration {
 ```
 
 > Builder (일괄 생성)
-```
+``` java
 @Configuration
 public class AuthorizedObjectConfiguration {
     @Bean
-    List<AuthorizedObjectMetadata> processGrafanaRequestDTO() {
+    List<AuthorizedObjectMetadata> processDTO() {
 
         AuthorizedMetadataBuilder.Builder builder = AuthorizedMetadataBuilder.builder();
 
