@@ -11,7 +11,7 @@ Http 요청을 처리하는 [AuthorizedResourceFilter](https://github.com/open-c
 
 # 📘 개발
 ## 🔢 `Authorized-Resources` 일시해제 판정
-`[IAuthorizedResourceAuthenticationPause](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourceAuthenticationPause.java) interface`를 구현함으로써 `Authorized-Resources`의 일시적인 해제를 결정할 수 있습니다.
+`interface` [IAuthorizedResourceAuthenticationPause](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/authority/IAuthorizedResourceAuthenticationPause.java)를 구현함으로써 `Authorized-Resources`의 일시적인 해제를 결정할 수 있습니다.
 
 ``` java
 @Component 
