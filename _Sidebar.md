@@ -2,6 +2,7 @@
 - 기능설명
   - ['EnableOpenCommonsSpringWeb' 사용하기](https://github.com/open-commons/open-commons-spring-web/wiki/about-EnableOpenCommonsSpringWeb)
     - [권한에 따른 자원 접근 제어](https://github.com/open-commons/open-commons-spring-web/wiki/Access-Control-to-Authorized-Resources)
+      + [일시적인 Authorized-Resources 해제](https://github.com/open-commons/open-commons-spring-web/wiki/Disable-'Authorized%E2%80%90Resources')
     - [전역 Servlet 기능 지원](https://github.com/open-commons/open-commons-spring-web/wiki/Gloabl-Servlet-AutoConfiguration)
     - [전역 예외처리](https://github.com/open-commons/open-commons-spring-web/wiki/Bindng-for-Exception-and-HttpStatus)
   - [사용자 정의 Enum. 자동변환기 등록](https://github.com/parkjunhong/open-commons-spring-web/wiki/User-Defined-Enumeration-Auto-Converter)
