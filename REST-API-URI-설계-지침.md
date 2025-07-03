@@ -80,6 +80,11 @@ https://api.example.com:443/users/123?include=posts#section
 예시:
 
 `GET /products?category=book&sort=price,desc&page=2&size=50`
+|목적 | URI 예시 |
+|-- | -- |
+| 필터링 | `/products?category=book` |
+| 정렬 | `/products?sort=price,desc` |
+| 페이징 | `/products?page=2&size=50` |
 
 ---
 
