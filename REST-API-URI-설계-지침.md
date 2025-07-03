@@ -14,12 +14,12 @@ https://api.example.com:443/users/123?include=posts#section
 
 | 구성 요소 | 설명 |
 |-----------|------|
-| scheme    | 프로토콜 (`http`, `https`) |
-| host      | 도메인 이름 또는 IP 주소 |
-| port      | 선택적 포트 번호 (기본 포트 생략 가능) |
-| path      | 자원 경로 (REST 자원 URI) |
-| query     | 선택적 파라미터 (필터, 정렬 등) |
-| fragment  | 문서 내 특정 위치 (REST에서는 거의 사용하지 않음) |
+| `scheme`    | 프로토콜 (`http`, `https`) |
+| `host`      | 도메인 이름 또는 IP 주소 |
+| `port`      | 선택적 포트 번호 (기본 포트 생략 가능) |
+| `path`      | 자원 경로 (REST 자원 URI) |
+| `query`     | 선택적 파라미터 (필터, 정렬 등) |
+| `fragment`  | 문서 내 특정 위치 (REST에서는 거의 사용하지 않음) |
 
 ---
 
@@ -31,9 +31,9 @@ https://api.example.com:443/users/123?include=posts#section
 
 예시:
 
-/users           → 사용자 목록  
-/users/123       → 특정 사용자  
-/project         → (지양) 단수형 자원명은 혼란을 줄 수 있음
+`/users`           → 사용자 목록  
+`/users/123`       → 특정 사용자  
+`/project`         → (지양) 단수형 자원명은 혼란을 줄 수 있음
 
 ---
 
@@ -41,11 +41,11 @@ https://api.example.com:443/users/123?include=posts#section
 
 | 메서드 | 의미           | 예시             |
 |--------|----------------|------------------|
-| GET    | 자원 조회      | GET /users       |
-| POST   | 자원 생성      | POST /users      |
-| PUT    | 자원 전체 수정 | PUT /users/123   |
-| PATCH  | 자원 일부 수정 | PATCH /users/123 |
-| DELETE | 자원 삭제      | DELETE /users/123|
+| `GET`    | 자원 조회      | `GET /users`       |
+| `POST`   | 자원 생성      | `POST /users`      |
+| `PUT`    | 자원 전체 수정 | `PUT /users/123`   |
+| `PATCH`  | 자원 일부 수정 | `PATCH /users/123` |
+| `DELETE` | 자원 삭제      | `DELETE /users/123`|
 
 ---
 
@@ -55,8 +55,8 @@ https://api.example.com:443/users/123?include=posts#section
 
 예시:
 
-/users/123/posts         → 사용자 123의 게시글  
-/projects/456/tasks      → 프로젝트 456의 작업 목록
+`/users/123/posts`         → 사용자 123의 게시글  
+`/projects/456/tasks`      → 프로젝트 456의 작업 목록
 
 ---
 
@@ -64,13 +64,14 @@ https://api.example.com:443/users/123?include=posts#section
 
 - 행위는 HTTP 메서드로 표현하고, URI에는 **명사만** 사용합니다.
 
-지양:
+> [!Note]
+> 권장:
+`POST /login`
 
-/doLogin
+> [!Warning]
+> 지양:
+`/doLogin`
 
-권장:
-
-POST /login
 
 ---
 
@@ -78,19 +79,19 @@ POST /login
 
 예시:
 
-GET /products?category=book&sort=price,desc&page=2&size=50
+`GET /products?category=book&sort=price,desc&page=2&size=50`
 
 ---
 
 ### 2.6 확장자는 사용하지 않음
 
-지양:
+> [!Note]
+> 권장:
+`Accept: application/json`
 
-/users.json
-
-권장:
-
-Accept: application/json
+> [!Warning]
+> 지양:
+`/users.json`
 
 ---
 
@@ -98,21 +99,22 @@ Accept: application/json
 
 - URI는 소문자로 작성하며, 단어 구분은 **하이픈(-)** 을 사용합니다.
 
-지양:
 
-/userProfile  
-/user_profile
+> [!Note]
+> 권장:
+`/user-profile`
 
-권장:
-
-/user-profile
+> [!Warning]
+> 지양:
+`/userProfile`
+`/user_profile`
 
 ---
 
 ### 2.8 응답 포맷 지정은 Accept 헤더로 처리
 
-Accept: application/json  
-Accept: application/xml
+`Accept: application/json`  
+`Accept: application/xml`
 
 ---
 
@@ -120,13 +122,13 @@ Accept: application/xml
 
 | 목적                     | URI 예시                      |
 |--------------------------|-------------------------------|
-| 전체 사용자 조회         | GET /users                    |
-| 특정 사용자 조회         | GET /users/42                 |
-| 사용자 생성             | POST /users                   |
-| 사용자 삭제             | DELETE /users/42              |
-| 특정 사용자의 주문 목록 | GET /users/42/orders          |
-| 특정 주문 조회          | GET /users/42/orders/1031     |
-| 주문 상태 변경          | PATCH /orders/1031/status     |
+| 전체 사용자 조회         | `GET /users`                    |
+| 특정 사용자 조회         | `GET /users/42`                 |
+| 사용자 생성             | `POST /users`                   |
+| 사용자 삭제             | `DELETE /users/42  `            |
+| 특정 사용자의 주문 목록 | `GET /users/42/orders`          |
+| 특정 주문 조회          | `GET /users/42/orders/1031`     |
+| 주문 상태 변경          | `PATCH /orders/1031/status`     |
 
 ---
 
