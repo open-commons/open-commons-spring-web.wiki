@@ -115,11 +115,11 @@ REST API가 제공하는 데이터 유형을 그대로 제공하는 `executeAsRa
 > | 1 | id | String | 필수 | REST API 식별정보 |
 > | 2 | request body | Object | 선택 | 요청 데이터 |
 > | 3 | response type | Class<?> | 필수 | 응답 데이터 유형 (일반) |
-> |||ParameterizedTypeReference<?> | 필수 | 응답 데이터 유형 (Generic 유형) |
-> | 4 | headers | HttpHeaders | 선택 | 헤더 |
-> | 5 | query | MultiValueMap<String, Object> | 선택 | 쿼리 파라미터 |
+> |||[ParameterizedTypeReference<?>](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-core/src/main/java/org/springframework/core/ParameterizedTypeReference.java) | 필수 | 응답 데이터 유형 (Generic 유형) |
+> | 4 | headers | [HttpHeaders](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/http/HttpHeaders.java) | 선택 | 헤더 |
+> | 5 | query | [MultiValueMap<String, Object>](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-core/src/main/java/org/springframework/util/MultiValueMap.java) | 선택 | 쿼리 파라미터 |
 > | 6 | fragment | String | 선택 | 문서 내 특정 위치 |
-> | 7 | onSuccess | Function<?, ?> | 선택 | 성공시 데이터 제공 함수 |
+> | 7 | onSuccess | Function<[ResponseEntity&lt;?&gt;](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-web/src/main/java/org/springframework/http/ResponseEntity.java), ?> | 선택 | 성공시 데이터 제공 함수 |
 > | 8 | onError | Function<Exception, ?> | 선택 | 오류 발생시 처리 함수 |
 
 REST API 서버와 연동하는 기능은 아래 2개의 클래스가 통신부분의 핵심을 제공합니다.
