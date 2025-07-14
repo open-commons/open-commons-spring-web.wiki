@@ -61,11 +61,22 @@ public class DefaultGlobalInterceptor implements AsyncHandlerInterceptor {
 
     protected final Logger logger = LoggerFactory.getLogger(getClass());
 
-      public DefaultGlobalInterceptor() {
+    public DefaultGlobalInterceptor() {
     }
 
+    /**
+     *
+     * @since 2025. 6. 23.
+     * @version 0.8.0
+     * @author parkjunhong77@gmail.com
+     *
+     * @see org.springframework.web.servlet.HandlerInterceptor#afterCompletion(javax.servlet.http.HttpServletRequest,
+     *      javax.servlet.http.HttpServletResponse, java.lang.Object, java.lang.Exception)
+     */
     @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+
+        AsyncHandlerInterceptor.super.afterCompletion(request, response, handler, ex);
 
         String otn = ThreadContext.get(BEAN_QUALIFIER);
 
@@ -78,6 +89,10 @@ public class DefaultGlobalInterceptor implements AsyncHandlerInterceptor {
         }
     }
 
+    /**
+     * @see org.springframework.web.servlet.HandlerInterceptor#preHandle(javax.servlet.http.HttpServletRequest,
+     *      javax.servlet.http.HttpServletResponse, java.lang.Object)
+     */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
@@ -101,7 +116,6 @@ public class DefaultGlobalInterceptor implements AsyncHandlerInterceptor {
 
         return true;
     }
-
 }
 ```
 
