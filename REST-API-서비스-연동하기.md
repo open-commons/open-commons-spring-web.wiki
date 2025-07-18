@@ -100,7 +100,7 @@ public class YourRestApiConfig {
 ```
 이렇게 제공된 `REST API 정보`는 아래에서 설명할 [IIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/IIdBasedRestApiService.java) 인터페이스를 구현한 [AbstractIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/AbstractIdBasedRestApiService.java) 클래스에 생성자 파라미터로 제공되어집니다.
 
-> [!TIP]
+> [!IMPORTANT]
 > 쿼리 파라미터 클래스: [QueryParam](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/QueryParam.java)
 
 ### 📋 REST API 연동 기능
@@ -108,7 +108,7 @@ REST API 서버와 연동하는 기능은  [IIdBasedRestApiService](https://gith
 [IIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/IIdBasedRestApiService.java)는 REST API 서버와 연동하기 위해서 사용하는 파라미터에 따라서 `160여개에 달하는 메소드를 제공`합니다. [AbstractIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/AbstractIdBasedRestApiService.java)는 이러한 메소드를 모두 구현하여 지원합니다.\
 REST API가 제공하는 데이터 유형을 그대로 제공하는 `executeAsRaw(...)` 형태의 메소드들과 연동결과 및 오류를 처리하여 [Result<?>](https://github.com/open-commons/open-commons-core/blob/main/src/main/java/open/commons/core/Result.java)로 형태로 제공하는 `execute(...)` 형태의 메소드들이 존재합니다. 각 메소드 유형은 REST API 서버에 연동하는 정보들의 유/무에 따라서 아래 순서에 맞추어 `160여개의 메소드는 overloading` 되어 있습니다.
 
-> [!TIP]
+> [!IMPORTANT]
 > REST API 서버와 연동하는 파라미터의 순서는 다음과 같습니다.
 > | # | 내용 | 타입 | 필수여부 | 비고 |
 > |---|---|---|---|---|
