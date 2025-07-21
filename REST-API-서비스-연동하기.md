@@ -1,10 +1,10 @@
 # 📘 개요
 REST API 서비스와 연동하는 기능을 개발하는데 있어서, 일원화된 방식으로 REST API 정보를 기술하고 처리하는 기능을 지원합니다.
 
-## 🔢 구성
+# 📘 구성
 REST API 정보를 기술하는 클래스와 이러한 정보를 처리하여 실제 REST API 서비스와 연동하는 클래스로 이루어집니다.
 
-### 📋 REST API 모델
+## 🔢 REST API 모델
 REST API는 아래 `yaml 형식`을 참조해서 기술합니다.
 ``` yaml
 your-service:
@@ -103,7 +103,7 @@ public class YourRestApiConfig {
 > [!IMPORTANT]
 > 쿼리 파라미터 클래스: [QueryParam](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/QueryParam.java)
 
-### 📋 REST API 연동 기능
+## 🔢 REST API 연동 기능
 REST API 서버와 연동하는 기능은  [IIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/IIdBasedRestApiService.java) 인터페이스를 구현한 [AbstractIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/AbstractIdBasedRestApiService.java) 클래스가 지원을 합니다.\
 [IIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/IIdBasedRestApiService.java)는 REST API 서버와 연동하기 위해서 사용하는 파라미터에 따라서 `160여개에 달하는 메소드를 제공`합니다. [AbstractIdBasedRestApiService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/beans/rest/AbstractIdBasedRestApiService.java)는 이러한 메소드를 모두 구현하여 지원합니다. 제공하는 메소드 유형은 아래와 같습니다. REST API가 제공하는
 
