@@ -1,5 +1,6 @@
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
+  - [proxy 연결에서의 클라이언트 실제연결정보 획득](https://github.com/open-commons/open-commons-spring-web/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%8B%A4%EC%A0%9C-%EC%97%B0%EA%B2%B0%EC%A0%95%EB%B3%B4-%ED%9A%8D%EB%93%9D%ED%95%98%EA%B8%B0)
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
     - [`URI` 설계지침](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-URI-%EC%84%A4%EA%B3%84-%EC%A7%80%EC%B9%A8)
     - [`Http Status` 사용지침](https://github.com/open-commons/open-commons-spring-web/wiki/HTTP-%EC%83%81%ED%83%9C-%EC%BD%94%EB%93%9C-%EC%9A%94%EC%95%BD-(%EC%9E%90%EC%A3%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%BD%94%EB%93%9C-%EC%A4%91%EC%8B%AC))
