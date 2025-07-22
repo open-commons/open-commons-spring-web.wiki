@@ -2,6 +2,7 @@
 - 기능설명
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
     - [`URI` 설계지침](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-URI-%EC%84%A4%EA%B3%84-%EC%A7%80%EC%B9%A8)
+    - [`Http Status` 사용지침](https://github.com/open-commons/open-commons-spring-web/wiki/HTTP-%EC%83%81%ED%83%9C-%EC%BD%94%EB%93%9C-%EC%9A%94%EC%95%BD-(%EC%9E%90%EC%A3%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%BD%94%EB%93%9C-%EC%A4%91%EC%8B%AC))
   - ['EnableOpenCommonsSpringWeb' 사용하기](https://github.com/open-commons/open-commons-spring-web/wiki/about-EnableOpenCommonsSpringWeb)
     - [권한에 따른 자원 접근 제어](https://github.com/open-commons/open-commons-spring-web/wiki/Access-Control-to-Authorized-Resources)
       + [일시적인 'Authorized-Resources' 해제](https://github.com/open-commons/open-commons-spring-web/wiki/Disable-'Authorized%E2%80%90Resources')
