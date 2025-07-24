@@ -62,6 +62,6 @@ public ResponseEntity<Void> create(@RequestBody @Valid UserRequest req) {
 | 런타임 null 검사 필요 | `@NotNull` 필수 |
 
 ---
-
+> [!IMPORTANT]
 > 주의: `@NonNull`은 null을 넘겨도 런타임 오류 없이 실행됩니다.  
 > 실제 유효성 검사에는 `@NotNull`을 사용해야 합니다.
