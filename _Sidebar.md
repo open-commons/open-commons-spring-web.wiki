@@ -2,10 +2,11 @@
 - 기능설명
   - 데이터 검증(Validation)
     - [Null‐safe 어노테이션 사용 가이드](https://github.com/open-commons/open-commons-spring-web/wiki/Null%E2%80%90safe-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
-    - [ 정적 분석 + 런타임 검증 대응 전략](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D---%EB%9F%B0%ED%83%80%EC%9E%84-%EA%B2%80%EC%A6%9D-%EB%8C%80%EC%9D%91-%EC%A0%84%EB%9E%B5)
-    - [정적 분석용 어노테이션 요약표](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D%EC%9A%A9-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98)
+      - [ 정적 분석 + 런타임 검증 대응 전략](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D---%EB%9F%B0%ED%83%80%EC%9E%84-%EA%B2%80%EC%A6%9D-%EB%8C%80%EC%9D%91-%EC%A0%84%EB%9E%B5)
+      - [정적 분석용 어노테이션 요약표](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D%EC%9A%A9-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98)
+      - [VS Code에서 Java 정적 분석 설정법 요약](https://github.com/open-commons/open-commons-spring-web/wiki/VS-Code%EC%97%90%EC%84%9C-Java-%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D-%EC%84%A4%EC%A0%95%EB%B2%95-%EC%9A%94%EC%95%BD)
     - [NotNull vs. NotEmpty vs. NotBlank 비교](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%A6%9D-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98-%EC%A2%85%ED%95%A9-%EB%B9%84%EA%B5%90%ED%91%9C)
-    - [VS Code에서 Java 정적 분석 설정법 요약](https://github.com/open-commons/open-commons-spring-web/wiki/VS-Code%EC%97%90%EC%84%9C-Java-%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D-%EC%84%A4%EC%A0%95%EB%B2%95-%EC%9A%94%EC%95%BD)
+
   - [proxy 연결에서의 클라이언트 실제연결정보 획득](https://github.com/open-commons/open-commons-spring-web/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%8B%A4%EC%A0%9C-%EC%97%B0%EA%B2%B0%EC%A0%95%EB%B3%B4-%ED%9A%8D%EB%93%9D%ED%95%98%EA%B8%B0)
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
     - [`URI` 설계지침](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-URI-%EC%84%A4%EA%B3%84-%EC%A7%80%EC%B9%A8)
