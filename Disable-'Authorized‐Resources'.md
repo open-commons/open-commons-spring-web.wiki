@@ -31,10 +31,3 @@ public class DisableAuthorizedResourcesBean implements IAuthorizedResourceAuthen
 
 # 📘 사용
 ## 🔢 권한에 따른 평문데이터 제공
-...
-
-
-> [!TIP]
-> \# 📘 Lv.1\
-> \## 🔢 Lv.2\
-> \### 📋 Lv.3
