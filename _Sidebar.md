@@ -1,5 +1,7 @@
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
+  - [Log4j2기반 로깅]
+    - [Spring Boot + Log4j2: MDC + Routing Appender 기반 로그 분리 전략](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot---Log4j2:-MDC---Routing-Appender-%EA%B8%B0%EB%B0%98-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EB%A6%AC-%EC%A0%84%EB%9E%B5)
   - [데이터 검증(Validation)](https://github.com/open-commons/open-commons-spring-web/wiki/Java-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B0%9C%EB%B0%9C%EC%8B%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B2%80%EC%A6%9D)
     - [Null‐safe 어노테이션 사용 가이드](https://github.com/open-commons/open-commons-spring-web/wiki/Null%E2%80%90safe-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98-%EC%82%AC%EC%9A%A9-%EA%B0%80%EC%9D%B4%EB%93%9C)
       - [ 정적 분석 + 런타임 검증 대응](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D---%EB%9F%B0%ED%83%80%EC%9E%84-%EA%B2%80%EC%A6%9D-%EB%8C%80%EC%9D%91-%EC%A0%84%EB%9E%B5)
