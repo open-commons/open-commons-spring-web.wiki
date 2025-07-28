@@ -136,7 +136,7 @@ MDC.remove("feature");
 ---
 
 ## 🛠 log4j2.yml 설정 예시
-RollingFile Appender에 대한 세부설정은 필요에 따라 변경하기 바랍니다.
+[RollingFileAppender](https://github.com/apache/logging-log4j2/blob/2.x/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/RollingFileAppender.java)에 대한 세부설정은 필요에 따라 변경하기 바랍니다.
 
 ```yaml
 Configuration:
