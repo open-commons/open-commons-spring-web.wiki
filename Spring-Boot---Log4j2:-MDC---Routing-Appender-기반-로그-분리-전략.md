@@ -138,6 +138,8 @@ MDC.remove("feature");
 ## 🛠 log4j2.yml 설정 예시
 [RollingFileAppender](https://github.com/apache/logging-log4j2/blob/2.x/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/RollingFileAppender.java)에 대한 세부설정은 필요에 따라 변경하기 바랍니다.
 
+아래 설정은 로그를 분리하는 속성 이름을 `feature`로 한 예시입니다.
+
 ```yaml
 Configuration:
   monitorInterval: 10
