@@ -10,6 +10,7 @@
       - [VS Code에서 Java 정적 분석 설정](https://github.com/open-commons/open-commons-spring-web/wiki/VS-Code%EC%97%90%EC%84%9C-Java-%EC%A0%95%EC%A0%81-%EB%B6%84%EC%84%9D-%EC%84%A4%EC%A0%95%EB%B2%95-%EC%9A%94%EC%95%BD)
     - [NotNull vs. NotEmpty vs. NotBlank 비교](https://github.com/open-commons/open-commons-spring-web/wiki/%EC%9C%A0%ED%9A%A8%EC%84%B1-%EA%B2%80%EC%A6%9D-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98-%EC%A2%85%ED%95%A9-%EB%B9%84%EA%B5%90%ED%91%9C)
   - [proxy 연결에서의 클라이언트 실제연결정보 획득](https://github.com/open-commons/open-commons-spring-web/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%8B%A4%EC%A0%9C-%EC%97%B0%EA%B2%B0%EC%A0%95%EB%B3%B4-%ED%9A%8D%EB%93%9D%ED%95%98%EA%B8%B0)
+    - [SpringBoot에서의 X-Forwarded-*](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot%EC%97%90%EC%84%9C-Nginx-%ED%94%84%EB%A1%9D%EC%8B%9C-%ED%97%A4%EB%8D%94-%EC%B2%98%EB%A6%AC%EC%99%80-%60X%E2%80%90Forwarded%E2%80%90*%60-%EC%A0%84%EB%9E%B5)
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
     - [`URI` 설계지침](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-URI-%EC%84%A4%EA%B3%84-%EC%A7%80%EC%B9%A8)
     - [`Http Status` 사용지침](https://github.com/open-commons/open-commons-spring-web/wiki/HTTP-%EC%83%81%ED%83%9C-%EC%BD%94%EB%93%9C-%EC%9A%94%EC%95%BD-(%EC%9E%90%EC%A3%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%BD%94%EB%93%9C-%EC%A4%91%EC%8B%AC))
