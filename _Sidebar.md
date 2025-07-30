@@ -3,6 +3,7 @@
   - [HandlerInterceptor 확장]
     - [기본 내용](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%A0%81%EC%9A%A9-%ED%9D%90%EB%A6%84-(%EC%A0%95%EA%B7%9C%EC%8B%9D-%EA%B8%B0%EB%B0%98))
     - [AntPathMatcher 기반](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%ED%99%95%EC%9E%A5-%EB%AC%B8%EC%84%9C:-AntPathMatcher-%EA%B8%B0%EB%B0%98-excludePathPatterns-%EC%A0%81%EC%9A%A9)
+    - [target, pattern 검증](https://github.com/open-commons/open-commons-spring-web/wiki/HandlerInterceptor%EB%B3%84-excludePathPatterns-%EC%84%A4%EC%A0%95-%EA%B8%B0%EC%A4%80-%EB%B0%8F-%EA%B2%80%EC%A6%9D-%EC%9C%A0%ED%8B%B8-%EA%B0%80%EC%9D%B4%EB%93%9C)
   - [Spring Boot 서비스 로그 분리]
     - [MDC 기반 '단일 기준' 로그 분리](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot---Log4j2:-MDC---Routing-Appender-%EA%B8%B0%EB%B0%98-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EB%A6%AC-%EC%A0%84%EB%9E%B5)
     - [MDC 기반 '다중 기준' 로그 분리](https://github.com/open-commons/open-commons-spring-web/wiki/MDC-%EA%B8%B0%EB%B0%98-%EB%8B%A4%EC%A4%91-%EA%B8%B0%EC%A4%80-%EB%A1%9C%EA%B7%B8-%ED%8C%8C%EC%9D%BC-%EB%B6%84%EB%A6%AC-(Routing-Appender))
