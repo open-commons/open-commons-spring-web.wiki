@@ -4,7 +4,7 @@
 
 - `MDC` 값 (`feature`, `marker` 등)을 HTTP 요청 처리 스레드 → 비동기/병렬 스레드로 전파
 - 다양한 비동기 실행 컨텍스트에서도 로그 분기 및 MDC 일관성 유지
-  - `@Async`, `ExecutorService`, `CompletableFuture`, `invokeAll`, `submit`, `invokeAny` 등
+  - `@Async`, `ExecutorService`, `invokeAll`, `submit`, `invokeAny` 등
 
 ---
 
@@ -14,7 +14,6 @@
 |------|----------|------|
 | MDC 전파 데코레이터 | `MdcTaskDecorator` | Spring `@Async`에서 MDC 캡처 후 실행 시 복원 |
 | MDC 래핑 실행자 | `DelegatingExecutorService` | 기존 `ExecutorService` 감싸기, MDC 전파 및 중복 방지 |
-| CompletableFuture 도우미 | `CompletableFutureUtils` | MDC 포함한 DSL형 `supplyAsync()`, `runAsync()`, `thenApply()` 제공 |
 | 공통 래퍼 마커 | `MdcWrapped*` | 중복 wrap 여부 판단 및 MDC 보관용 추상 클래스들 |
 
 ---
@@ -22,6 +21,11 @@
 ## 📂 주요 클래스 구조
 
 ```
+open.commons.spring.web.async
+│
+├── MdcTaskDecorator
+│   └── decorate(Runnable) // @Async용
+│
 open.commons.spring.web.concurrent
 │
 ├── DelegatingExecutorService
@@ -31,14 +35,6 @@ open.commons.spring.web.concurrent
 │   ├── wrap(...)
 │   ├── decorate(delegate)
 │   └── MdcWrapped*, MdcWrappedRunnable
-│
-├── CompletableFutureUtils
-│   ├── runAsync(), supplyAsync()
-│   ├── thenApply(), thenCompose()
-│   └── decorate ExecutorService
-│
-├── MdcTaskDecorator
-│   └── decorate(Runnable) // @Async용
 ```
 
 ---
