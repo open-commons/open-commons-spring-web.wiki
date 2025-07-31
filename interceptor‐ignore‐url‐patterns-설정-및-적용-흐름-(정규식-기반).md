@@ -21,12 +21,12 @@ open-commons:
   spring:
     interceptor-ignore-url-patterns:
       -
-        target: "kr.co.ymtech.interceptor.*"
+        target: "com.yourcompany.interceptor.*"
         patterns:
           - "^/swagger.*"
           - "^/api-docs.*"
       -
-        target: "kr.co.ymtech.interceptor.AdminOnlyInterceptor"
+        target: "com.yourcompany.interceptor.AdminOnlyInterceptor"
         patterns:
           - "^/admin/health-check$"
 ```
