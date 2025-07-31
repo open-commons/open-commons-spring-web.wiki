@@ -25,13 +25,13 @@ open-commons:
   spring:
     interceptor-ignore-url-patterns:
       -
-        target: "kr.co.ymtech.interceptor.*"
+        target: com.yourcompany.interceptor.*"
         patterns:
           - "/swagger-ui/**"
           - "/api-docs/**"
           - "/static/**"
       -
-        target: "kr.co.ymtech.interceptor.AdminOnlyInterceptor"
+        target: "com.yourcompany.interceptor.AdminOnlyInterceptor"
         patterns:
           - "/admin/health-check"
 ```
@@ -119,7 +119,7 @@ WebMvcConfigurer.addInterceptors
 ```yaml
 interceptor-ignore-url-patterns:
   -
-    target: "kr.co.ymtech.interceptor.*"
+    target: "com.yourcompany.interceptor.*"
     patterns-ant:
       - "/swagger-ui/**"
     patterns-regex:
