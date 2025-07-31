@@ -14,7 +14,7 @@
 
 | 항목 | 기술 방식 | 예시 | 사용 유틸 |
 |------|-----------|------|-----------|
-| `target` | FQCN 기반 Java 정규식 | `kr.co.ymtech.interceptor.*`<br>`.*Global.*` | `Pattern.matches(...)` |
+| `target` | FQCN 기반 Java 정규식 | `com.yourcompany.interceptor.*`<br>`.*Global.*` | `Pattern.matches(...)` |
 | `patterns` | URL 경로의 AntPath 패턴 | `/swagger-ui/**`<br>`/static/**`<br>`/api-docs/**` | `AntPathMatcher.match(...)` |
 
 ---
@@ -35,12 +35,12 @@ open-commons:
   spring:
     interceptor-ignore-url-patterns:
       -
-        target: "kr.co.ymtech.interceptor.*"
+        target: "com.yourcompany.interceptor.*"
         patterns:
           - "/swagger-ui/**"
           - "/api-docs/**"
       -
-        target: "kr.co.ymtech.interceptor.AdminOnlyInterceptor"
+        target: "com.yourcompany.interceptor.AdminOnlyInterceptor"
         patterns:
           - "/admin/health-check"
 ```
