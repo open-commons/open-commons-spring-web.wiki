@@ -1,4 +1,4 @@
-# MDC 전파 전략: ExecutorService
+# MDC 전파 전략: ExecutorService 커스터마이징
 
 ## 📌 목적
 Spring 기반 응용 프로그램에서 비동기/병렬 처리 시 로그 분기를 위한 MDC (Mapped Diagnostic Context)를 안정적으로 전파하는 방법을 정리합니다.
