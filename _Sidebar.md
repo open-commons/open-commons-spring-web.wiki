@@ -26,7 +26,7 @@
     - [MDC 기반 '단일 기준' 로그 분리](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot---Log4j2:-MDC---Routing-Appender-%EA%B8%B0%EB%B0%98-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EB%A6%AC-%EC%A0%84%EB%9E%B5)
     - [MDC 기반 '다중 기준' 로그 분리](https://github.com/open-commons/open-commons-spring-web/wiki/MDC-%EA%B8%B0%EB%B0%98-%EB%8B%A4%EC%A4%91-%EA%B8%B0%EC%A4%80-%EB%A1%9C%EA%B7%B8-%ED%8C%8C%EC%9D%BC-%EB%B6%84%EB%A6%AC-(Routing-Appender))
     - [MDC 책임구분 전략](https://github.com/open-commons/open-commons-spring-web/wiki/MDC-%EC%B1%85%EC%9E%84-%EA%B5%AC%EB%B6%84-%EC%A0%84%EB%9E%B5:-@Controller---@Scheduled---@Async)
-    - [MDC 전파 전략](https://github.com/open-commons/open-commons-spring-web/wiki/MDC-%EC%A0%84%ED%8C%8C-%EC%A0%84%EB%9E%B5:-ExecutorService-%EB%B0%8F-CompletableFuture-%ED%99%98%EA%B2%BD)
+    - [ExecutorService 커스터마이징](https://github.com/open-commons/open-commons-spring-web/wiki/ExecutorService-%EC%BB%A4%EC%8A%A4%ED%84%B0%EB%A7%88%EC%9D%B4%EC%A7%95)
     - [ExecutorService MDC 전파](https://github.com/open-commons/open-commons-spring-web/wiki/ExecutorService-MDC-%EC%A0%84%ED%8C%8C)
       - [MDC(Thread Context) 전파 유틸리티](https://github.com/open-commons/open-commons-spring-web/wiki/ExecutorService-MDC(Thread-Context)-%EC%A0%84%ED%8C%8C-%EC%9C%A0%ED%8B%B8%EB%A6%AC%ED%8B%B0-%EA%B5%AC%EC%A1%B0)
     - [@Scheduled ExecutorService](https://github.com/open-commons/open-commons-spring-web/wiki/@Scheduled-ExecutorService-%EC%BB%A4%EC%8A%A4%ED%84%B0%EB%A7%88%EC%9D%B4%EC%A7%95)
