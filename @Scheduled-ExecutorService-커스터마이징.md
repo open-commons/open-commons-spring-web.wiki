@@ -71,7 +71,7 @@ public static ExecutorService buildSchedulerExecutor() {
 ## 📝 참고사항
 
 - `@Async`와 달리, `@Scheduled`는 `AsyncConfigurer`가 아닌 `SchedulingConfigurer`로 제어합니다.
-- `setScheduler(...)`에 직접 `ExecutorService` 또는 `ScheduledExecutorService`를 전달해야 MDC 전파가 가능합니다.
+- `setScheduler(...)`에 직접 `TashScheduler` 또는 `ScheduledExecutorService`를 전달해야 MDC 전파가 가능합니다.
 - `DelegatingExecutorService`는 `AbstractExecutorService`를 상속받아 구현되며, 내부 MDC 컨텍스트를 스레드 안전하게 전파합니다.
 
 ---
