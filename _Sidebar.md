@@ -1,4 +1,4 @@
-- [문서작성 템플릿](https://github.com/open-commons/open-commons-spring-web/wiki/%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1-%ED%85%9C%ED%94%8C%EB%A6%BF)
+> [문서작성 템플릿](https://github.com/open-commons/open-commons-spring-web/wiki/%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1-%ED%85%9C%ED%94%8C%EB%A6%BF)
 
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
