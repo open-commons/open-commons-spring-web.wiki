@@ -14,7 +14,7 @@ Spring Framework 2.7.15에서 `@Scheduled` 어노테이션을 사용하는 경�
 | 대상              | `@Scheduled` 어노테이션이 적용된 메소드                            |
 | 처리 주체         | `ScheduledAnnotationBeanPostProcessor`                              |
 | 설정 방법         | `SchedulingConfigurer` 구현                                           |
-| 등록 가능한 실행기 | `TaskScheduler`, `ScheduledExecutorService`, `ExecutorService` 등    |
+| 등록 가능한 실행기 | `TaskScheduler`, `ScheduledExecutorService`    |
 
 ---
 
