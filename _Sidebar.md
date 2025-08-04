@@ -2,6 +2,7 @@
 
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
+  - [HandlerInterceptor (특정 URL 패턴 제외)](https://github.com/open-commons/open-commons-spring-web/wiki/%5BHandlerInterceptor%5D-%ED%8A%B9%EC%A0%95-URL-%ED%8C%A8%ED%84%B4-%EC%98%88%EC%99%B8-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0)
   - [proxy 연결에서의 클라이언트 실제연결정보 획득](https://github.com/open-commons/open-commons-spring-web/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%8B%A4%EC%A0%9C-%EC%97%B0%EA%B2%B0%EC%A0%95%EB%B3%B4-%ED%9A%8D%EB%93%9D%ED%95%98%EA%B8%B0)
     - [SpringBoot에서의 X-Forwarded-*](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot%EC%97%90%EC%84%9C-Nginx-%ED%94%84%EB%A1%9D%EC%8B%9C-%ED%97%A4%EB%8D%94-%EC%B2%98%EB%A6%AC%EC%99%80-%60X%E2%80%90Forwarded%E2%80%90*%60-%EC%A0%84%EB%9E%B5)
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
