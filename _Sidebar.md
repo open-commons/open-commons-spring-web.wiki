@@ -20,6 +20,9 @@
   - ['ThreadPoolTaskExecutor' Configuration](https://github.com/parkjunhong/open-commons-spring-web/wiki/ThreadPoolTaskExecutor-Configuration)
   - ['SecurityUtils'](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class)
 - 기술자료
+  - [Http Request 흐름]
+    - [Spring Web 요청 흐름 기반 Thread 이름 설정 전략](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Web-%EC%9A%94%EC%B2%AD-%ED%9D%90%EB%A6%84-%EA%B8%B0%EB%B0%98-Thread-%EC%9D%B4%EB%A6%84-%EC%84%A4%EC%A0%95-%EC%A0%84%EB%9E%B5)
+    - [Spring Boot Filter Chain 순서 정리 및 Filter 등록 방식 비교](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot-Filter-Chain-%EC%88%9C%EC%84%9C-%EC%A0%95%EB%A6%AC-%EB%B0%8F-Filter-%EB%93%B1%EB%A1%9D-%EB%B0%A9%EC%8B%9D-%EB%B9%84%EA%B5%90)
   - [HandlerInterceptor 확장](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%A0%81%EC%9A%A9-%ED%9D%90%EB%A6%84-(%EC%A0%95%EA%B7%9C%EC%8B%9D-%EA%B8%B0%EB%B0%98))
     - [AntPathMatcher 기반](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%ED%99%95%EC%9E%A5-%EB%AC%B8%EC%84%9C:-AntPathMatcher-%EA%B8%B0%EB%B0%98-excludePathPatterns-%EC%A0%81%EC%9A%A9)
     - [target, pattern 검증](https://github.com/open-commons/open-commons-spring-web/wiki/HandlerInterceptor%EB%B3%84-excludePathPatterns-%EC%84%A4%EC%A0%95-%EA%B8%B0%EC%A4%80-%EB%B0%8F-%EA%B2%80%EC%A6%9D-%EC%9C%A0%ED%8B%B8-%EA%B0%80%EC%9D%B4%EB%93%9C)
