@@ -1,6 +1,5 @@
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
-  - [HandlerInterceptor 확장](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%A0%81%EC%9A%A9-%ED%9D%90%EB%A6%84-(%EC%A0%95%EA%B7%9C%EC%8B%9D-%EA%B8%B0%EB%B0%98))
   - [proxy 연결에서의 클라이언트 실제연결정보 획득](https://github.com/open-commons/open-commons-spring-web/wiki/%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8-%EC%8B%A4%EC%A0%9C-%EC%97%B0%EA%B2%B0%EC%A0%95%EB%B3%B4-%ED%9A%8D%EB%93%9D%ED%95%98%EA%B8%B0)
     - [SpringBoot에서의 X-Forwarded-*](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot%EC%97%90%EC%84%9C-Nginx-%ED%94%84%EB%A1%9D%EC%8B%9C-%ED%97%A4%EB%8D%94-%EC%B2%98%EB%A6%AC%EC%99%80-%60X%E2%80%90Forwarded%E2%80%90*%60-%EC%A0%84%EB%9E%B5)
   - ['REST API' 서버 연동하기](https://github.com/open-commons/open-commons-spring-web/wiki/REST-API-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%97%B0%EB%8F%99%ED%95%98%EA%B8%B0)
@@ -18,7 +17,7 @@
   - ['ThreadPoolTaskExecutor' Configuration](https://github.com/parkjunhong/open-commons-spring-web/wiki/ThreadPoolTaskExecutor-Configuration)
   - ['SecurityUtils'](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class)
 - 기술자료
-  - [HandlerInterceptor 확장]
+  - [HandlerInterceptor 확장](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%A0%81%EC%9A%A9-%ED%9D%90%EB%A6%84-(%EC%A0%95%EA%B7%9C%EC%8B%9D-%EA%B8%B0%EB%B0%98))
     - [AntPathMatcher 기반](https://github.com/open-commons/open-commons-spring-web/wiki/interceptor%E2%80%90ignore%E2%80%90url%E2%80%90patterns-%ED%99%95%EC%9E%A5-%EB%AC%B8%EC%84%9C:-AntPathMatcher-%EA%B8%B0%EB%B0%98-excludePathPatterns-%EC%A0%81%EC%9A%A9)
     - [target, pattern 검증](https://github.com/open-commons/open-commons-spring-web/wiki/HandlerInterceptor%EB%B3%84-excludePathPatterns-%EC%84%A4%EC%A0%95-%EA%B8%B0%EC%A4%80-%EB%B0%8F-%EA%B2%80%EC%A6%9D-%EC%9C%A0%ED%8B%B8-%EA%B0%80%EC%9D%B4%EB%93%9C)
     - ['add' vs. 'exclude'](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-MVC-Interceptor:-addPathPatterns-vs-excludePathPatterns-%EB%8F%99%EC%9E%91-%EB%B0%A9%EC%8B%9D-%EC%A0%95%EB%A6%AC)
