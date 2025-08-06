@@ -79,7 +79,7 @@ public class LogFeatureAspect extends AbstractAspectPointcuts {
 ```
 
 
-## 🔧 내부요청에 의한 메소드 실행
+## 🔧 내부트리거에 의한 메소드 실행
 내부요청에 으해서 메소드가 실행되는 경우는 일반적으로 [@Scheduled]() 와 같은 어노테이션이 설정된 메소드입니다.\
 아래 코드의 경우 `ScheduledComponent` 클래스의 `createDailyStatistic()` 메소드가 [@Scheduled]() 어노테이션 설정에 따라서 실행이 되고, [@Aspect]() 설정에 따라서 처리가 됩니다.\
 로그파일은 `LogFeature#feature()` 값에 따라서 분기가 되고, 로그내용에 `LogFeature#marker()` 값이 `%X{marker}`에 전달이 됩니다.\
