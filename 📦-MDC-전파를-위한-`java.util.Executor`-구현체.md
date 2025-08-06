@@ -85,7 +85,7 @@
 > [!TIP]
 > [ScheduledTaskConfig](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/ScheduledTaskConfig.java) 에서 사용하는 [ThreadPoolTaskSchedulerConfig](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/resources/ThreadPoolTaskSchedulerConfig.java) 객체는 [ResourceConfiguration](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/config/ResourceConfiguration.java)`.CONFIGURATION_BUILTIN_THREAD_POOL_TASK_SCHEDULER_CONFIG` 이름으로 [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java)를 생성하면 [ThreadPoolTaskScheduler](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/scheduling/concurrent/ThreadPoolTaskScheduler.java) 객체의 세부사항을 설정할 수 있습니다.
 
-> #### [DelegatingTaskScheduler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/DelegatingTaskScheduler.java)<S extends [TaskScheduler](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/scheduling/TaskScheduler.java) & [AsyncListenableTaskExecutor](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-core/src/main/java/org/springframework/core/task/AsyncListenableTaskExecutor.java)> extends [DelegatingTaskExecutor](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/DelegatingTaskExecutor.java)<S> implements [TaskScheduler](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/scheduling/TaskScheduler.java)
+> #### [DelegatingTaskScheduler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/DelegatingTaskScheduler.java)<S extends [TaskScheduler](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/scheduling/TaskScheduler.java) & [AsyncListenableTaskExecutor](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-core/src/main/java/org/springframework/core/task/AsyncListenableTaskExecutor.java)> extends [DelegatingTaskExecutor](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/DelegatingTaskExecutor.java)&lt;S&gt; implements [TaskScheduler](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/scheduling/TaskScheduler.java)
 > ``` java
 > @Configuration
 > public class DelegatingTaskScheduler <S extends TaskScheduler & AsyncListenableTaskExecutor> extends DelegatingTaskExecutor<S> implements TaskScheduler
@@ -160,12 +160,12 @@
 - thenAcceptBothAsync(CompletionStage<? extends U>, BiConsumer<? super T, ? super U>, Executor)
 - thenApplyAsync(Function<? super T, ? extends U>, Executor)
 - thenCombineAsync(CompletionStage<? extends U>, BiFunction<? super T, ? super U, ? extends V>, Executor)
-- thenComposeAsync(Function<? super T, ? extends CompletionStage<U>>, Executor)
+- thenComposeAsync(Function<? super T, ? extends CompletionStage&lt;U&gt;>, Executor)
 - thenRunAsync(Runnable, Executor)
 > #### static 메소드
 - whenCompleteAsync(BiConsumer<? super T, ? super Throwable>, Executor)
 - runAsync(Runnable, Executor)
-- supplyAsync(Supplier<U>, Executor)
+- supplyAsync(Supplier&lt;U&gt;, Executor)
 
 `Open-Commons Spring Web`에서는 [MDC](https://github.com/qos-ch/slf4j/blob/master/slf4j-api/src/main/java/org/slf4j/MDC.java) 정보를 전달하기 위해서 아래와 같은 클래스를 제공합니다.
 - [DelegatingExecutorService](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/concurrent/DelegatingExecutorService.java): `java.util.concurrent.ExecutorService`를 이용한 `Delegating` 클래스
