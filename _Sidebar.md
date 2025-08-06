@@ -3,7 +3,7 @@
 [Home](https://github.com/parkjunhong/open-commons-spring-web/wiki)
 - 기능설명
   - [기능(feature)별 로그 분기](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0)
-    - [클래스](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%ED%81%B4%EB%9E%98%EC%8A%A4-logfeature)
+    - [@LogFeature](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%ED%81%B4%EB%9E%98%EC%8A%A4-logfeature)
     - [@LogFeature 사용법](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%EC%82%AC%EC%9A%A9%EB%B2%95-logfeature)
       - [외부요청에 의한 실행](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%EC%99%B8%EB%B6%80%EC%9A%94%EC%B2%AD%EC%97%90-%EC%9D%98%ED%95%9C-%EB%A9%94%EC%86%8C%EB%93%9C-%EC%8B%A4%ED%96%89)
       - [내부트리거에 의한 실행](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%EC%99%B8%EB%B6%80%EC%9A%94%EC%B2%AD%EC%97%90-%EC%9D%98%ED%95%9C-%EB%A9%94%EC%86%8C%EB%93%9C-%EC%8B%A4%ED%96%89)
