@@ -13,6 +13,8 @@
 > @Configuration
 > public class AsyncTaskConfig implements AsyncConfigurer {
 > 
+>     private final ThreadPoolTaskExecutorConfig config;
+>
 >     ...
 > 
 >     @Override
@@ -27,6 +29,9 @@
 >     }
 > }
 > ```
+
+> [!TIP]
+> [AsyncTaskConfig]() 에서 사용하는 [ThreadPoolTaskExecutorConfig]() 객체는 [ResourceConfiguration]()`.CONFIGURATION_BUILTIN_THREAD_POOL_TASK_EXECUTOR_CONFIG_ON_ASYNC` 이름으로 [@Bean]()를 생성하면 [ThreadPoolTaskExecutor]() 객체의 세부사항을 설정할 수 있습니다.
 
 > #### [MdcTaskDecorator]() implements TaskDecorator
 > ``` java
@@ -57,6 +62,8 @@
 > ``` java
 > public class ScheduledTaskConfig implements SchedulingConfigurer {
 >
+>     private final ThreadPoolTaskSchedulerConfig config;
+>
 >     ...
 >
 >     @Override
@@ -74,7 +81,10 @@
 >     }
 > }
 > ```
- 
+
+> [!TIP]
+> [ScheduledTaskConfig]() 에서 사용하는 [ThreadPoolTaskSchedulerConfig]() 객체는 [ResourceConfiguration]()`.CONFIGURATION_BUILTIN_THREAD_POOL_TASK_SCHEDULER_CONFIG` 이름으로 [@Bean]()를 생성하면 [ThreadPoolTaskScheduler]() 객체의 세부사항을 설정할 수 있습니다.
+
 > #### [DelegatingTaskScheduler]()<S extends TaskScheduler & AsyncListenableTaskExecutor> extends DelegatingTaskExecutor<S> implements TaskScheduler
 > ``` java
 > @Configuration
@@ -138,10 +148,37 @@
 > ```
 
 # `java.util.concurrent.CompletableFuture` 지원
+`java.util.concurrent.CompletableFuture` 클래스는 사용자가 제공하는 `java.util.concurrent.Executor` 객체를 사용하기 위해서 아래와 같은 메소드를 제공합니다.
 
+> #### 객체 제공 메소드
+- acceptEitherAsync(CompletionStage<? extends T>, Consumer<? super T>, Executor)
+- applyToEitherAsync(CompletionStage<? extends T>, Function<? super T, U>, Executor)
+- handleAsync(BiFunction<? super T, Throwable, ? extends U>, Executor)
+- runAfterBothAsync(CompletionStage<?>, Runnable, Executor)
+- runAfterEitherAsync(CompletionStage<?>, Runnable, Executor)
+- thenAcceptAsync(Consumer<? super T>, Executor)
+- thenAcceptBothAsync(CompletionStage<? extends U>, BiConsumer<? super T, ? super U>, Executor)
+- thenApplyAsync(Function<? super T, ? extends U>, Executor)
+- thenCombineAsync(CompletionStage<? extends U>, BiFunction<? super T, ? super U, ? extends V>, Executor)
+- thenComposeAsync(Function<? super T, ? extends CompletionStage<U>>, Executor)
+- thenRunAsync(Runnable, Executor)
+> #### static 메소드
+- whenCompleteAsync(BiConsumer<? super T, ? super Throwable>, Executor)
+- runAsync(Runnable, Executor)
+- supplyAsync(Supplier<U>, Executor)
 
+`Open-Commons Spring Web`에서는 [MDC]() 정보를 전달하기 위해서 아래와 같은 클래스를 제공합니다.
+- [DelegatingExecutorService](): `java.util.concurrent.ExecutorService`를 이용한 `Delegating` 클래스
+- [DelegatingScheduledExecutorService](): `java.util.concurrent,ScheduledExecutorService`를 이용한 `Delegating` 클래스
+- [DelegatingTaskExecutor](): [AsyncListenableTaskExecutor]()를 이용한 `Delegating` 클래스
+- [DelegatingTaskScheduler](): [TaskScheduler]() & [AsyncListenableTaskExecutor]()를 이용한 `Delegating` 클래스
 
-
-
-
-
+각 클래스는 아래 메소드를 통해서 제공합니다.
+- [DelegatingExecutorSupportor]()`#executorService(ExecutorService)`: [DelegatingExecutorService]() 제공
+- [DelegatingExecutorSupportor]()`#executorService(ExecutorService, String)`: [DelegatingExecutorService]() 제공
+- [DelegatingExecutorSupportor]()`#scheduledExecutorService(ScheduledExecutorService)`: [DelegatingScheduledExecutorService]() 제공 
+- [DelegatingExecutorSupportor]()`#scheduledExecutorService(ScheduledExecutorService, String)`: [DelegatingScheduledExecutorService]() 제공 
+- [DelegatingExecutorSupportor]()`#taskExecutor(AsyncListenableTaskExecutor)`: [DelegatingTaskExecutor]() 제공
+- [DelegatingExecutorSupportor]()`#taskExecutor(AsyncListenableTaskExecutor, String)`: [DelegatingTaskExecutor]() 제공
+- [DelegatingExecutorSupportor]()`#taskScheduler(S)`: [DelegatingTaskScheduler]() 제공
+- [DelegatingExecutorSupportor]()`#taskScheduler(S, String)`: [DelegatingTaskScheduler]() 제공
