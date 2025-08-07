@@ -18,7 +18,8 @@ open-commons:
       # {@link HandlerInterceptor}에서 URL 기반으로 {@link Thread} 이름을 설정하는 대상에서 제외하는 URL 패턴
       interceptor-ignore-url-patterns:
         - 
-          # FQCN 기반 Java 정규식 
+          # FQCN 기반 Java 정규식
+          # (package|class|instance):)?)({FQCN}값) 
           target: "open.commons.spring.web.handler.*"
           # URL 경로의 AntPath 패턴 (array) 
           includePathPatterns: 
@@ -26,10 +27,7 @@ open-commons:
           # URL 경로의 AntPath 패턴 (array)
           excludePathPatterns:
             - /index.html
-            - /static/**
-            - /api-docs/**
-            - /swagger/**
-            - /swagger-ui/**
+            - /favicon*
 ```
 
 ## ⚙️ "내부 [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java)" 등록
@@ -92,7 +90,7 @@ public class GlobalServletConfiguration {
 
         mayBeDuplicated.forEach((k, v) -> {
             if (v.size() > 1) {
-                logger.warn("{}에 대한 설정이 {}개 존재합니다. 목록은 다음과 같습니다.\n\t{}\n" //
+                logger.debug("{}에 대한 설정이 {}개 존재합니다. 목록은 다음과 같습니다.\n\t{}\n" //
                         , k // FQCN 값
                         , v.size() // 중복 데이터 개수
                         , String.join("\n\t", v.stream().map(Object::toString).collect(Collectors.toList())) // 모든 설정
@@ -141,7 +139,7 @@ public class CustomWebMvcConfigurer implements WebMvcConfigurer {
                 .forEach(intcptr -> {
                     InterceptorRegistration intcptrReg = registry.addInterceptor(intcptr);
                     for (InterceptorIgnoreUrlProperties p : this.interceptorIgnoreUrlConfigurations) {
-                        if (InterceptorIgnoreValidator.isAcceptable(p.getTarget(), intcptr)) {
+                        if (InterceptorIgnoreValidator.isAvailable(p, intcptr)) {
                             addIncludePatternsToInterceptor(intcptrReg, p.getIncludePathPatterns().stream().collect(Collectors.toList()));
                             addExcludePatternsToInterceptor(intcptrReg, p.getExcludePathPatterns().stream().collect(Collectors.toList()));
                         }
