@@ -101,7 +101,19 @@ public class GlobalServletConfiguration {
             }
         });
 
-        return merged.stream().collect(Collectors.toSet());
+        Map<String, InterceptorIgnoreUrlProperties> nego = new HashMap<>();
+        InterceptorIgnoreUrlProperties o = null;
+        for (InterceptorIgnoreUrlProperties p : merged) {
+            o = nego.get(p.getTarget());
+            if (o != null) {
+                o.addExcludePathPatterns(p.getExcludePathPatterns());
+                o.addIncludePathPatterns(p.getIncludePathPatterns());
+            } else {
+                nego.put(p.getTarget(), p);
+            }
+        }
+
+        return nego.values().stream().collect(Collectors.toSet());
     }
     
     ...
