@@ -51,7 +51,18 @@ public class YourConfiguration{
 ## ⚙️ 데이터 유형
 제외시킬 URL 설정 정보는 [InterceptorIgnoreUrlProperties](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/handler/InterceptorIgnoreUrlProperties.java)를 이용해서 처리합니다.
 
-`target`으로 설정되는 값은 FQCN(Full-Qualified Class Name)을 만족해야 하며, [InterceptorIgnoreValidator#isValidTarget(String)](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/handler/InterceptorIgnoreValidator.java#L143)을 통해서 검증됩니다.
+`target`으로 설정되는 값은 `(package|class|intance):({FQCN 표현})` 규칙에 따라서 작성해야 하며, 아래 정규식을 만족해야 합니다.
+``` java
+"^(?:" +
+  "(?i:package):([a-zA-Z_][\\w]*(?:\\.[a-zA-Z_][\\w]*)*)\\.\\*" +
+  "|" +
+  "(?i:class|instance):([a-zA-Z_][\\w]*(?:\\.[a-zA-Z_][\\w]*)*)\\.([$_a-zA-Z][\\w$]*)" +
+  "|" +
+  "([a-zA-Z_][\\w]*(?:\\.[a-zA-Z_][\\w]*)*)\\.\\*" +
+")$"
+```
+> [!TIP]
+> - FQCN: Full-Qualified Class Name
 
 또한 URL은 모두 `AntPath` 패턴을 만족해야 하며, [InterceptorIgnoreValidator#isValidAntPath(String)](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/handler/InterceptorIgnoreValidator.java#L121)을 통해서 검증됩니다.
 
