@@ -118,29 +118,29 @@ public class RequestThreadNameFilter extends OncePerRequestFilter {
 [RequestThreadNameFilter](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/filter/RequestThreadNameFilter.java)는 [OncePerRequestFilter](https://github.com/spring-projects/spring-framework/blob/main/spring-web/src/main/java/org/springframework/web/filter/OncePerRequestFilter.java)을 구현한 클래스로써, 일반적인 [Filter](https://github.com/jakartaee/servlet/blob/master/api/src/main/java/jakarta/servlet/Filter.java)처럼 등록을 하게 되면, 
 `Spring Security Filter` 뒤에 위치하게 됩니다. 이렇게 되면 `Spring Security Filter` 내부에서 호출되거나 실행되는 메소드의 `java.lang.Thread` 이름을 제어를 할 수 없게 됩니다.
 
-> [! TIP] 
+> [!TIP] 
 > ✅ 시퀀스 다이어그램: 요청 처리 시 Filter Chain 동작 흐름
-> ```plaintext
-> Client
->   │
->   ▼
-> [Embedded Servlet Container (Tomcat)]
->   │
->   ▼
-> [FilterRegistrationBean 필터] ← 사용자 정의 (우선순위: HIGHEST_PRECEDENCE)
->   │
->   ▼
-> [Spring Security Filter (DelegatingFilterProxy → FilterChainProxy)]
->   │
->   ▼
-> [Spring Boot 기본 Servlet Filters]
->   │
->   ▼
-> [DispatcherServlet]
->   │
->   ▼
-> [HandlerInterceptor / AOP / Controller]
-> ```
+```plaintext
+Client
+  │
+  ▼
+[Embedded Servlet Container (Tomcat)]
+  │
+  ▼
+[FilterRegistrationBean 필터] ← 사용자 정의 (우선순위: HIGHEST_PRECEDENCE)
+  │
+  ▼
+[Spring Security Filter (DelegatingFilterProxy → FilterChainProxy)]
+  │
+  ▼
+[Spring Boot 기본 Servlet Filters]
+  │
+  ▼
+[DispatcherServlet]
+  │
+  ▼
+[HandlerInterceptor / AOP / Controller]
+```
 
 이런 절차에 따른 처리를 회피하기 위해서 아래와 같이 [FilterRegistrationBean]()을 사용해서 [RequestThreadNameFilter](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/filter/RequestThreadNameFilter.java)를 가장 앞쪽에 위치시킵니다.
 ``` java
