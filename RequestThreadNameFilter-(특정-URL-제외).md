@@ -5,10 +5,42 @@
 이런 작업은 서비스에 불필요한 부하를 주고 이로 인해 서비스가 제공해야 할 고유의 기능에 악영향을 줄 수 있습니다.\
 [OncePerRequestFilter](https://github.com/spring-projects/spring-framework/blob/main/spring-web/src/main/java/org/springframework/web/filter/OncePerRequestFilter.java)구현체에 제외할 URL 정보를 등록함으로써 이러한 불필요한 작업을 방지하는 것이 목표입니다.
 
-# 🔧 설정
+# 📄 `Thread` 이름 설정
+`외부요청`을 받은 이후부터 응답을 주기까지 사용되는 `Thread`이름은 [RequestThreadNameFilter#doFilterInternal(...)](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/filter/RequestThreadNameFilter.java#L100)에서 처리를 합니다.
+
+``` java
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+
+        String reqUri = new StringBuffer(request.getMethod()) //
+                .append(' ') //
+                .append(URLDecoder.decode(request.getRequestURI(), "UTF-8")) //
+                .append(' ') //
+                .append(ProxyHeaderUtil.getClientRealIP(request, this.proxyHeader)) //
+                .append(':') //
+                .append(ProxyHeaderUtil.getClientRealPort(request, this.proxyHeader)) //
+                .toString();
+
+        final String threadName = ThreadUtils.setThreadName(reqUri);
+        this.threadLocalContext.set(THREAD_NAME_DEFAULT, threadName);
+        this.threadLocalContext.set(THREAD_NAME_INTERCEPTED_URL, reqUri);
+
+        try {
+            filterChain.doFilter(request, response);
+        } finally {
+            String otn = (String) this.threadLocalContext.get(THREAD_NAME_DEFAULT);
+
+            if (otn != null) {
+                ThreadUtils.setThreadName(otn);
+                this.threadLocalContext.clear();
+            }
+        }
+    }
+```
+
+# 📄 URL 제외 설정
 제외시킬 URL은 아래 2가지 방법으로 프로그램에 적용할 수 있습니다.
 
-## ⚙️ "외부 파일" 이용
+## 🔧 "외부 파일" 이용
 Spring 기반 프로그램은 application.yml(application.properties 등)을 이용하여 프로그램을 실행하는데 필요한 정보를 설정합니다.
 
 ``` yaml
@@ -30,7 +62,7 @@ open-commons:
           caseSensitive: false #default: false
 ```
 
-## ⚙️ "내부 [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java)" 등록
+## 🔧 "내부 [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java)" 등록
 
 [AntPathRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/filter/AntPathRequest.java)를 클래스를 이용하여 정보를 설정한 이후에 [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java)으로 제공합니다.
 
@@ -52,7 +84,7 @@ public class YourConfiguration{
 }
 ```
 
-## ⚙️ 데이터 유형
+## 🔧 데이터 유형
 제외시킬 URL 설정 정보는 [AntPathRequest](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/filter/AntPathRequest.java)를 이용해서 처리합니다.
 
 `pattern`으로 설정되는 값은 `AntPath` 패턴을 만족해야 하며, [PathUtils#isValidAntPath(String)](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/utils/PathUtils.java#L70)을 통해서 검증됩니다.
