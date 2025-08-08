@@ -1,7 +1,6 @@
 # ExceptionHttpStatusBinderProperties 바인딩 가이드 (Spring Boot 2.7.15)
 
-> 목적: `ExceptionHttpStatusBinderProperties`를 **`@ConfigurationPropertiesScan` 없이 등록하는 방법**과 **스캔 방식으로 등록하는 방법**을 비교 정리. GitHub Wiki에 바로 붙여넣어도 되는 순수 마크다운 문서입니다.
-
+> 목적: `ExceptionHttpStatusBinderProperties`를 **`@ConfigurationPropertiesScan` 없이 등록하는 방법**과 **스캔 방식으로 등록하는 방법**을 비교 정리
 ---
 
 ## 환경
