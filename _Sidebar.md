@@ -41,6 +41,7 @@
   - ['ThreadPoolTaskExecutor' Configuration](https://github.com/parkjunhong/open-commons-spring-web/wiki/ThreadPoolTaskExecutor-Configuration)
   - ['SecurityUtils'](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class)
 - 기술자료
+  - [Spring @Primary와 Generic 타입 주입 동작 정리](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-@Primary%EC%99%80-Generic-%ED%83%80%EC%9E%85-%EC%A3%BC%EC%9E%85-%EB%8F%99%EC%9E%91-%EC%A0%95%EB%A6%AC)
   - [Http Request 흐름]
     - [Spring Web 요청 흐름 기반 Thread 이름 설정 전략](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Web-%EC%9A%94%EC%B2%AD-%ED%9D%90%EB%A6%84-%EA%B8%B0%EB%B0%98-Thread-%EC%9D%B4%EB%A6%84-%EC%84%A4%EC%A0%95-%EC%A0%84%EB%9E%B5)
     - [Spring Boot Filter Chain 순서 정리 및 Filter 등록 방식 비교](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-Boot-Filter-Chain-%EC%88%9C%EC%84%9C-%EC%A0%95%EB%A6%AC-%EB%B0%8F-Filter-%EB%93%B1%EB%A1%9D-%EB%B0%A9%EC%8B%9D-%EB%B9%84%EA%B5%90)
