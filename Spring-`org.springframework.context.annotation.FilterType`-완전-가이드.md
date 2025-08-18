@@ -1,8 +1,6 @@
 
 # Spring `org.springframework.context.annotation.FilterType` 완전 가이드
 
-> 이 문서는 **GitHub Wiki**에 바로 붙여 넣어도 되는 **순수한 Markdown 텍스트**입니다. 코드 블록을 사용하지 않고, 필요한 경우 최소한의 인라인 코드(`like.this`)만 사용했습니다.
-
 ## 1) 개요
 
 `FilterType`은 `@ComponentScan` 또는 `@ComponentScans`에서 사용하는 `includeFilters` / `excludeFilters`의 **매칭 전략**을 지정하는 열거형입니다. 각 항목은 스캔 대상 클래스를 **어떤 기준으로 선택/제외**할지를 정의합니다.
