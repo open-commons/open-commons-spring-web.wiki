@@ -32,8 +32,9 @@ upstream test-svc-backend {
 server {
   # 실제 환경: 8443 수신 (firewalld가 443 → 8443 포워딩)
   # 권장: 가능하면 Nginx가 443도 직접 listen 하도록 추가
-  # listen 443  ssl http2;
-  listen 8443 ssl http2;
+  # HTTP/2 를 적용하고 싶으면 마지막에 `http2` 추가
+  # listen 443  ssl;
+  listen 8443 ssl;
   server_name your-domain;
 
   # 선택: 절대/상대 리다이렉트 동작 제어
