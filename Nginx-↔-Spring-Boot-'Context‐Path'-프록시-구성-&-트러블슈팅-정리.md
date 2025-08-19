@@ -139,28 +139,36 @@ server:
 protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
     throws ServletException, IOException {
 
-  String rawUri = URLDecoder.decode(request.getRequestURI(), StandardCharsets.UTF_8.name());
-  String ctx = request.getContextPath(); // "/test-svc" or ""
-  String pathWithinApp = rawUri;
-  if (ctx != null && !ctx.isEmpty() && rawUri.startsWith(ctx)) {
-    pathWithinApp = rawUri.substring(ctx.length());
-    if (pathWithinApp.isEmpty()) { pathWithinApp = "/"; }
-  }
+    // #1. Servlet 경로 (Context Path 제외)
+    String servletPath = request.getServletPath();
+    // #2. remote host, remote port 정보 추가
+    String reqUri = new StringBuffer(request.getMethod()) //
+        .append(' ') //
+        .append(servletPath) //
+        .append(' ') //
+        .append(ProxyHeaderUtil.getClientRealIP(request, this.proxyHeader)) //
+        .append(':') //
+        .append(ProxyHeaderUtil.getClientRealPort(request, this.proxyHeader)) //
+        .toString();
 
-  String reqLine = new StringBuilder()
-      .append(request.getMethod()).append(' ')
-      .append(pathWithinApp).append(' ')
-      .append(ProxyHeaderUtil.getClientRealIP(request, this.proxyHeader)).append(':')
-      .append(ProxyHeaderUtil.getClientRealPort(request, this.proxyHeader))
-      .toString();
+    final String threadName = ThreadUtils.setThreadName(reqUri);
+    this.threadLocalContext.set(THREAD_NAME_DEFAULT, threadName);
+    this.threadLocalContext.set(THREAD_NAME_INTERCEPTED_URL, reqUri);
+    MDC.put(THREAD_NAME_INTERCEPTED_URL, reqUri);
 
-  final String old = ThreadUtils.setThreadName(reqLine);
-  try {
-    chain.doFilter(request, response);
-  } finally {
-    if (old != null) { ThreadUtils.setThreadName(old); }
-    MDC.clear();
-  }
+    try {
+      filterChain.doFilter(request, response);
+    } finally {
+      String otn = (String) this.threadLocalContext.get(THREAD_NAME_DEFAULT);
+
+      if (otn != null) {
+        ThreadUtils.setThreadName(otn);
+        this.threadLocalContext.clear();
+      }
+
+      MDC.clear();
+    }
+
 }
 ```
 
