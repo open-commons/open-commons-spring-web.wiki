@@ -219,6 +219,6 @@ public class GlobalServletConfiguration {
 | `@WebFilter` + `@ServletComponentScan` | `Filter` | Java EE 기반, 서블릿 컨테이너 레벨에서 등록 | ✅ |
 
 > [!IMPORTANT]
-> Security FilterChain보다 앞에 위치시키려면 반드시 `FilterRegistrationBean.setOrder(...)`를 사용해야 함.
+> [@Bean](https://github.com/spring-projects/spring-framework/blob/5.3.x/spring-context/src/main/java/org/springframework/context/annotation/Bean.java) 유형의 클래스를 Security FilterChain보다 앞에 위치시키려면 반드시 `FilterRegistrationBean.setOrder(...)`를 사용해야 함.
 
 
