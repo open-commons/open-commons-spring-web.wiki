@@ -41,6 +41,7 @@
   - ['ThreadPoolTaskExecutor' Configuration](https://github.com/parkjunhong/open-commons-spring-web/wiki/ThreadPoolTaskExecutor-Configuration)
   - ['SecurityUtils'](https://github.com/open-commons/open-commons-spring-web/wiki/How-to-SecurityUtils-class)
 - 기술자료
+  - [Spring URI 인코딩 가이드 (JDK 1.8 Spring Boot 2.7.x)](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-URI-%EC%9D%B8%EC%BD%94%EB%94%A9-%EA%B0%80%EC%9D%B4%EB%93%9C-(JDK-1.8---Spring-Boot-2.7.x))
   - [Nginx <-> SpringBoot `Context-Path`](https://github.com/open-commons/open-commons-spring-web/wiki/Nginx-%E2%86%94-Spring-Boot-'Context%E2%80%90Path'-%ED%94%84%EB%A1%9D%EC%8B%9C-%EA%B5%AC%EC%84%B1-&-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EC%A0%95%EB%A6%AC)
   - [org.springframework.context.annotation.FilterType](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-%60org.springframework.context.annotation.FilterType%60-%EC%99%84%EC%A0%84-%EA%B0%80%EC%9D%B4%EB%93%9C)
   - [Spring @Primary와 Generic 타입 주입 동작 정리](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-@Primary%EC%99%80-Generic-%ED%83%80%EC%9E%85-%EC%A3%BC%EC%9E%85-%EB%8F%99%EC%9E%91-%EC%A0%95%EB%A6%AC)
