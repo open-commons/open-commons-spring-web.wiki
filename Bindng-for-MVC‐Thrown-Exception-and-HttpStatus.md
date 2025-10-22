@@ -1,4 +1,4 @@
-# 📦 Global Exception Handling Architecture
+# 📦 'MVC-Thrown Global Exception' Handling Architecture
 
 `open-commons-spring-web` 공통 라이브러리의 전역 예외 처리 구조를 설명합니다.
 
