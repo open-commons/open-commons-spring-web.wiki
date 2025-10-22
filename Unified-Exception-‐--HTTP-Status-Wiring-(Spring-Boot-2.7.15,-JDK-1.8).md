@@ -1,7 +1,6 @@
 # Unified Exception→HTTP Status Wiring (Spring Boot 2.7.15, JDK 1.8)
 
-GitHub Wiki: 순수 마크다운(미리보기 이미지 금지).  
-아래는 **하나의 정책 컴포넌트(ExceptionHttpStatusBinder)** 로 MVC(@ControllerAdvice)와 Spring Security(EntryPoint/DeniedHandler/FailureHandler/Filter)를 **통일**하는 설계/배선 가이드입니다.
+**하나의 정책 컴포넌트(ExceptionHttpStatusBinder)** 로 MVC(@ControllerAdvice)와 Spring Security(EntryPoint/DeniedHandler/FailureHandler/Filter)를 **통일**하는 설계/배선 가이드입니다.
 
 ---
 
