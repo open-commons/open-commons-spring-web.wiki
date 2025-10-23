@@ -1,7 +1,5 @@
 # AbstractHttpSecurityConfig 설계 리뷰 (Spring Boot 2.7.15 / Security 5.7, JDK 1.8)
 
-GitHub Wiki: 순수 마크다운(미리보기 이미지 금지). 코드블록 대신 인라인 코드만 사용합니다.
-
 ---
 
 ## 결론 요약
