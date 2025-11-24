@@ -6,6 +6,7 @@
   - ['OCSW 공통 예외 처리' 클래스 설계 평가](https://github.com/open-commons/open-commons-spring-web/wiki/%23-'OCSW-%EA%B3%B5%ED%86%B5-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC'-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%84%A4%EA%B3%84-%ED%8F%89%EA%B0%80)
 
 - 기능설명
+  - [Spring 'profile' 기반 메소드 실행 제어](https://github.com/open-commons/open-commons-spring-web/wiki/Spring-'profiles'-%EA%B8%B0%EB%B0%98-%EB%A9%94%EC%86%8C%EB%93%9C-%EC%8B%A4%ED%96%89-%EC%A0%9C%EC%96%B4)
   - [기능(feature)별 로그 분기](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0)
     - [@LogFeature](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%ED%81%B4%EB%9E%98%EC%8A%A4-logfeature)
     - [@LogFeature 사용법](https://github.com/open-commons/open-commons-spring-web/wiki/%EA%B8%B0%EB%8A%A5(feature)%EB%B3%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EA%B8%B0#-%EC%82%AC%EC%9A%A9%EB%B2%95-logfeature)
