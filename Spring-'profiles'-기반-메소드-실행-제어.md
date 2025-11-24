@@ -21,8 +21,8 @@ Spring Boot의 활성 프로파일(`Environment#getActiveProfiles()`) 정보를 
 | 속성명 | 타입 | 설명 |
 |--------|-------|--------|
 | `standards` | `String[]` | 비교 기준이 되는 프로파일 목록 |
-| `rule` | `DecisionRule` | 현재 프로파일과 `standards` 비교 규칙 (`ALL`, `EQ`, `BEGIN`, `END`, `REGEX`) |
-| `strategy` | `Strategy` | 비교 결과에 따른 실행 정책 (`ALLOW`, `DENY`, `NONE`) |
+| `rule` | `DecisionRule` | 현재 프로파일과 `standards` 비교 규칙 (`EQ`, `BEGIN`, `END`, `REGEX`) |
+| `strategy` | `Strategy` | 비교 결과에 따른 실행 정책 (`ALLOW`, `DENY`) |
 
 ---
 
@@ -35,9 +35,7 @@ Spring Boot의 활성 프로파일(`Environment#getActiveProfiles()`) 정보를 
    - 값이 없으면 `getDefaultProfiles()` 사용  
 
 2. **HTTP 요청 도착 → AOP 적용**  
-   - 메소드에 선언된 `ProfilesOn` 어노테이션 검색  
-   - `strategy` 가 `NONE` → **메소드 무조건 실행**  
-   - 그 외(`ALLOW`, `DENY`) →  
+   - 메소드에 선언된 `ProfilesOn` 어노테이션 검색 
      - 현재 프로파일 vs `standards` 비교 (`rule` 적용)  
      - `decideExecution()` 으로 최종 실행 여부 결정  
      - 실행 불가 → ❌ `ProfileOnDeniedException` 발생  
@@ -50,7 +48,6 @@ ProfilesOnAspect 의 비교 규칙은 다음과 같습니다:
 
 | 규칙 | 설명 | 예시 |
 |------|--------|-------|
-| `ALL` | 항상 `true` | 어떤 프로파일이어도 조건 만족 |
 | `EQ` | 현재 프로파일 중 하나라도 `standards` 와 일치하면 `true` | profiles=`["release"]`, standards=`["release","dev"]` → `true` |
 | `BEGIN` | 프로파일이 기준 문자열로 시작하면 `true` | profiles=`["prod-api"]`, standards=`["prod"]` → `true` |
 | `END` | 프로파일이 기준 문자열로 끝나면 `true` | profiles=`["service-blue"]`, standards=`["blue"]` → `true` |
@@ -66,7 +63,6 @@ ProfilesOnAspect 의 비교 규칙은 다음과 같습니다:
 |----------|----------------|-----------------|
 | **ALLOW** | ✔ 실행 | ❌ 거부 |
 | **DENY**  | ❌ 거부 | ✔ 실행 |
-| **NONE**  | ↪ 항상 실행 | ↪ 항상 실행 |
 
 ---
 
