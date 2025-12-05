@@ -34,7 +34,7 @@
 
 ---
 
-## ⚙️ 2. ExceptionHttpStatusUtils
+## ⚙️ 2. [ExceptionHttpStatusUtils](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/utils/ExceptionHttpStatusUtils.java)
 
 ### 📝 2.1 개요
 
@@ -64,7 +64,7 @@
 
 ---
 
-## 📦 3. ExceptionHttpStatusBinder
+## 📦 3. [ExceptionHttpStatusBinder](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/binder/ExceptionHttpStatusBinder.java)
 
 ### 📝 3.1 개요
 
