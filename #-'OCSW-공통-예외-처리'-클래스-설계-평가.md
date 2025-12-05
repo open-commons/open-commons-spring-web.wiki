@@ -1,6 +1,6 @@
 # OCSW 공통 예외 처리 설계 평가
 
-## 📘 1. DefaultGlobalExceptionHandler
+## 📘 1. [DefaultGlobalExceptionHandler](https://github.com/open-commons/open-commons-spring-web/blob/main/src/main/java/open/commons/spring/web/servlet/method/annotation/DefaultGlobalExceptionHandler.java)
 
 ### 📝 1.1 개요
 
